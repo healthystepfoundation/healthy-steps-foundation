@@ -1,4 +1,6 @@
+import { cn } from '@/lib/utils';
 import AdminNav from '../AdminNav';
+import { adminContainerClasses } from '../ui';
 
 export default function ContentLayout({
   children,
@@ -6,7 +8,7 @@ export default function ContentLayout({
   return (
     <div>
       <AdminNav />
-      <main className="mx-auto max-w-4xl px-6 py-8">{children}</main>
+      <main className={cn(adminContainerClasses, 'py-8 sm:py-12')}>{children}</main>
     </div>
   );
 }

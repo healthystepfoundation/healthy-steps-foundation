@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { LogOut } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { navItemClasses } from './ui';
 
 export default function LogoutButton(): React.JSX.Element {
   const router = useRouter();
@@ -16,9 +18,9 @@ export default function LogoutButton(): React.JSX.Element {
     <button
       type="button"
       onClick={handleLogout}
-      className="inline-flex items-center gap-2 text-sm font-medium text-warm-gray-600 hover:text-forest-green-600 transition-colors"
+      className={cn(navItemClasses, 'font-medium text-white/80 hover:text-white')}
     >
-      <LogOut size={16} />
+      <LogOut size={18} aria-hidden="true" />
       Logout
     </button>
   );

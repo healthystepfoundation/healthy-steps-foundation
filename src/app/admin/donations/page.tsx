@@ -19,7 +19,9 @@ export default async function AdminDonationsPage(): Promise<React.JSX.Element> {
 
   if (error) {
     return (
-      <p className="text-error">Failed to load donations: {error.message}</p>
+      <p className="rounded-3xl bg-white p-6 text-error shadow-soft sm:p-8">
+        Failed to load donations: {error.message}
+      </p>
     );
   }
 

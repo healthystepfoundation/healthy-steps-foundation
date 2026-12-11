@@ -7,6 +7,8 @@ import { cn } from '@/lib/utils';
 import { HIDDEN_SECTIONS_KEY, valuesEqual } from '@/lib/cms/merge';
 import type { ContentValue, PageContent, PageSchema } from '@/lib/cms/types';
 import FieldInput from './FieldInput';
+import PageHeader from '../../PageHeader';
+import { pillClasses, pillNeutral, pillPositive, tonalButtonClasses } from '../../ui';
 
 interface ContentEditorProps {
   schema: PageSchema;
@@ -104,181 +106,233 @@ export default function ContentEditor({ schema, initial }: ContentEditorProps): 
 
   const allOpen = openGroups.length === schema.groups.length;
 
+  /** Section index: open the chosen section (existing open state) and bring it into view. */
+  function jumpToGroup(id: string): void {
+    setOpenGroups((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.requestAnimationFrame((): void => {
+      document
+        .getElementById(`section-${id}`)
+        ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
   return (
-    <div className="pb-28">
-      <Link
-        href="/admin/content"
-        className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-warm-gray-500 transition-colors hover:text-forest-green-600"
-      >
-        <ArrowLeft size={15} />
-        All pages
-      </Link>
-
-      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-2xl font-bold text-warm-gray-900">{schema.label}</h1>
-          <p className="mt-1 text-sm text-warm-gray-500">{schema.description}</p>
-        </div>
-        <a
-          href={schema.path}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-warm-gray-200 px-4 py-2 text-sm font-medium text-warm-gray-600 transition-colors hover:border-forest-green-400 hover:text-forest-green-700"
-        >
-          View page
-          <ExternalLink size={14} />
-        </a>
-      </div>
-
-      <button
-        type="button"
-        onClick={(): void =>
-          setOpenGroups(allOpen ? [] : schema.groups.map((group) => group.id))
+    <div className="pb-32 lg:pb-0">
+      <PageHeader
+        back={
+          <Link
+            href="/admin/content"
+            className="-ml-1 inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-sm font-semibold text-warm-gray-700 transition-colors hover:text-forest-green-700"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            All pages
+          </Link>
         }
-        className="mb-4 text-sm font-medium text-forest-green-600 transition-colors hover:text-forest-green-700"
-      >
-        {allOpen ? 'Collapse all sections' : 'Open all sections'}
-      </button>
+        title={schema.label}
+        description={schema.description}
+        actions={
+          <a href={schema.path} target="_blank" rel="noreferrer" className={tonalButtonClasses}>
+            View page
+            <ExternalLink size={15} aria-hidden="true" />
+          </a>
+        }
+      />
 
-      <div className="space-y-3">
-        {schema.groups.map((group) => {
-          const open = openGroups.includes(group.id);
-          const hidden = hiddenSections.includes(group.id);
-          const changed = group.fields.filter((field) => {
-            const value = content[field.key];
-            const original = schema.defaults[field.key];
-            return value !== undefined && original !== undefined && !valuesEqual(value, original);
-          }).length;
-
-          return (
-            <section
-              key={group.id}
-              className={cn(
-                'overflow-hidden rounded-2xl border bg-white shadow-soft',
-                hidden ? 'border-warm-gray-300 border-dashed' : 'border-warm-gray-200',
-              )}
-            >
-              <h2>
-                <button
-                  type="button"
-                  onClick={(): void => toggleGroup(group.id)}
-                  aria-expanded={open}
-                  className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-warm-white"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span
+      <div className="lg:grid lg:grid-cols-12 lg:gap-10">
+        {/* Section index — laptop only; reuses the section labels and the open state. */}
+        <aside className="hidden lg:col-span-3 lg:block">
+          <nav aria-label={`${schema.label} sections`} className="lg:sticky lg:top-24">
+            <ul className="space-y-1">
+              {schema.groups.map((group) => {
+                const open = openGroups.includes(group.id);
+                const hidden = hiddenSections.includes(group.id);
+                return (
+                  <li key={group.id}>
+                    <button
+                      type="button"
+                      onClick={(): void => jumpToGroup(group.id)}
                       className={cn(
-                        'block font-semibold',
-                        hidden ? 'text-warm-gray-400 line-through decoration-warm-gray-300' : 'text-warm-gray-900',
+                        'relative flex min-h-11 w-full items-center rounded-xl py-2 pr-3 pl-4 text-left text-sm transition-colors duration-150 hover:bg-white',
+                        open ? 'font-semibold text-warm-gray-900' : 'font-medium text-warm-gray-700',
+                        hidden && 'line-through decoration-warm-gray-400',
                       )}
                     >
+                      {open && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-2.5 bottom-2.5 left-1 w-[3px] rounded-full bg-amber-500"
+                        />
+                      )}
                       {group.label}
-                    </span>
-                    {group.description && (
-                      <span className="mt-0.5 block text-sm text-warm-gray-500">
-                        {group.description}
-                      </span>
-                    )}
-                  </span>
-                  {hidden && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warm-gray-100 px-2.5 py-1 text-xs font-semibold text-warm-gray-500">
-                      <EyeOff size={12} />
-                      Removed from page
-                    </span>
-                  )}
-                  {changed > 0 && !hidden && (
-                    <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
-                      {changed} changed
-                    </span>
-                  )}
-                  <ChevronDown
-                    size={18}
-                    className={cn(
-                      'shrink-0 text-warm-gray-400 transition-transform duration-300',
-                      open && 'rotate-180',
-                    )}
-                  />
-                </button>
-              </h2>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </aside>
 
-              {open && (
-                <div className="space-y-6 border-t border-warm-gray-100 p-5">
-                  {group.removable && (
-                    <div
-                      className={cn(
-                        'flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm',
-                        hidden
-                          ? 'bg-warm-gray-50 text-warm-gray-600'
-                          : 'bg-forest-green-50 text-forest-green-800',
-                      )}
-                    >
-                      <span>
-                        {hidden
-                          ? 'This section is removed from the page. Its text and photos are kept, so you can bring it back any time.'
-                          : 'This section is shown on the page.'}
-                      </span>
+        <div className="lg:col-span-9">
+          <div className="max-w-[820px]">
+            <button
+              type="button"
+              onClick={(): void =>
+                setOpenGroups(allOpen ? [] : schema.groups.map((group) => group.id))
+              }
+              className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-forest-green-700 transition-colors hover:text-forest-green-800"
+            >
+              {allOpen ? 'Collapse all sections' : 'Open all sections'}
+            </button>
+
+            <div className="space-y-4">
+              {schema.groups.map((group) => {
+                const open = openGroups.includes(group.id);
+                const hidden = hiddenSections.includes(group.id);
+                const changed = group.fields.filter((field) => {
+                  const value = content[field.key];
+                  const original = schema.defaults[field.key];
+                  return value !== undefined && original !== undefined && !valuesEqual(value, original);
+                }).length;
+
+                return (
+                  <section
+                    key={group.id}
+                    id={`section-${group.id}`}
+                    className={cn(
+                      'scroll-mt-24 overflow-hidden rounded-3xl shadow-soft',
+                      hidden ? 'bg-warm-gray-50 outline-2 outline-dashed outline-warm-gray-300' : 'bg-white',
+                    )}
+                  >
+                    <h2>
                       <button
                         type="button"
-                        onClick={(): void => toggleSectionHidden(group.id)}
-                        className={cn(
-                          'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors',
-                          hidden
-                            ? 'bg-forest-green-600 text-white hover:bg-forest-green-700'
-                            : 'border border-warm-gray-300 bg-white text-warm-gray-600 hover:border-warm-gray-400 hover:text-warm-gray-800',
-                        )}
+                        onClick={(): void => toggleGroup(group.id)}
+                        aria-expanded={open}
+                        className="flex min-h-14 w-full items-center gap-3 px-5 py-4 text-left transition-colors duration-150 hover:bg-warm-gray-50 sm:px-7 sm:py-5"
                       >
-                        {hidden ? <Eye size={13} /> : <EyeOff size={13} />}
-                        {hidden ? 'Put back on the page' : 'Remove from page'}
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={cn(
+                              'block text-base font-semibold sm:text-lg',
+                              hidden ? 'text-warm-gray-600 line-through decoration-warm-gray-400' : 'text-warm-gray-900',
+                            )}
+                          >
+                            {group.label}
+                          </span>
+                          {group.description && (
+                            <span className="mt-1 block text-sm text-warm-gray-600">
+                              {group.description}
+                            </span>
+                          )}
+                        </span>
+                        {hidden && (
+                          <span className={cn(pillClasses, pillNeutral, 'shrink-0')}>
+                            <EyeOff size={12} aria-hidden="true" />
+                            Removed from page
+                          </span>
+                        )}
+                        {changed > 0 && !hidden && (
+                          <span className={cn(pillClasses, pillPositive, 'shrink-0')}>
+                            {changed} changed
+                          </span>
+                        )}
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-warm-gray-100 text-warm-gray-700">
+                          <ChevronDown
+                            size={18}
+                            aria-hidden="true"
+                            className={cn(
+                              'transition-transform duration-300',
+                              open && 'rotate-180',
+                            )}
+                          />
+                        </span>
                       </button>
-                    </div>
+                    </h2>
+
+                    {open && (
+                      <div className="space-y-7 border-t border-warm-gray-100 px-5 py-6 sm:px-7 sm:pb-8">
+                        {group.removable && (
+                          <div
+                            className={cn(
+                              'flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm',
+                              hidden
+                                ? 'bg-warm-gray-100 text-warm-gray-700'
+                                : 'bg-forest-green-50 text-forest-green-800',
+                            )}
+                          >
+                            <span>
+                              {hidden
+                                ? 'This section is removed from the page. Its text and photos are kept, so you can bring it back any time.'
+                                : 'This section is shown on the page.'}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(): void => toggleSectionHidden(group.id)}
+                              className={cn(
+                                'inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors duration-150',
+                                hidden
+                                  ? 'bg-forest-green-700 text-white hover:bg-forest-green-800'
+                                  : 'bg-white text-warm-gray-700 shadow-soft hover:text-warm-gray-900',
+                              )}
+                            >
+                              {hidden ? <Eye size={15} aria-hidden="true" /> : <EyeOff size={15} aria-hidden="true" />}
+                              {hidden ? 'Put back on the page' : 'Remove from page'}
+                            </button>
+                          </div>
+                        )}
+                        {group.fields.map((field) => {
+                          const value = content[field.key] ?? '';
+                          const original = schema.defaults[field.key] ?? '';
+                          return (
+                            <FieldInput
+                              key={field.key}
+                              field={field}
+                              value={value}
+                              onChange={(next): void => setField(field.key, next)}
+                              isOriginal={valuesEqual(value, original)}
+                              onReset={(): void => setField(field.key, original)}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+
+            {/* Save bar — pinned so it is reachable from anywhere in a long form.
+                Phones: fixed to the screen bottom. Laptop: sticks to the bottom of the
+                form column, so it spans exactly the column it saves. */}
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-warm-gray-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-float lg:sticky lg:bottom-6 lg:mt-8 lg:rounded-2xl lg:border">
+              <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-8 lg:px-6 lg:py-4">
+                <p className="min-w-0 text-sm" aria-live="polite">
+                  {status === 'error' ? (
+                    <span className="text-error">{error}</span>
+                  ) : status === 'saved' && !dirty ? (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-forest-green-700">
+                      <Check size={15} aria-hidden="true" />
+                      Saved. The live page is updating now
+                    </span>
+                  ) : dirty ? (
+                    <span className="font-medium text-warm-gray-800">You have unsaved changes</span>
+                  ) : (
+                    <span className="text-warm-gray-600">No changes yet</span>
                   )}
-                  {group.fields.map((field) => {
-                    const value = content[field.key] ?? '';
-                    const original = schema.defaults[field.key] ?? '';
-                    return (
-                      <FieldInput
-                        key={field.key}
-                        field={field}
-                        value={value}
-                        onChange={(next): void => setField(field.key, next)}
-                        isOriginal={valuesEqual(value, original)}
-                        onReset={(): void => setField(field.key, original)}
-                      />
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          );
-        })}
-      </div>
+                </p>
 
-      {/* Save bar — pinned so it is reachable from anywhere in a long form. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-warm-gray-200 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-4">
-          <p className="min-w-0 text-sm" aria-live="polite">
-            {status === 'error' ? (
-              <span className="text-error">{error}</span>
-            ) : status === 'saved' && !dirty ? (
-              <span className="inline-flex items-center gap-1.5 font-medium text-forest-green-700">
-                <Check size={15} />
-                Saved. The live page is updating now
-              </span>
-            ) : dirty ? (
-              <span className="text-warm-gray-500">You have unsaved changes</span>
-            ) : (
-              <span className="text-warm-gray-400">No changes yet</span>
-            )}
-          </p>
-
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={!dirty || status === 'saving'}
-            className="shrink-0 rounded-full bg-amber-500 px-6 py-2.5 text-sm font-bold text-forest-green-900 transition-all duration-300 hover:bg-amber-400 disabled:cursor-not-allowed disabled:bg-warm-gray-200 disabled:text-warm-gray-400"
-          >
-            {status === 'saving' ? 'Saving…' : 'Save changes'}
-          </button>
+                <button
+                  type="button"
+                  onClick={handleSave}
+                  disabled={!dirty || status === 'saving'}
+                  className="min-h-12 shrink-0 rounded-full bg-amber-400 px-7 text-[15px] font-bold text-warm-gray-900 transition-colors duration-150 hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 disabled:cursor-not-allowed disabled:bg-warm-gray-100 disabled:text-warm-gray-600"
+                >
+                  {status === 'saving' ? 'Saving…' : 'Save changes'}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

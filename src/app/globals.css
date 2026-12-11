@@ -44,7 +44,7 @@
   /* Semantic */
   --color-success: #10B981;
   --color-warning: #F59E0B;
-  --color-error: #EF4444;
+  --color-error: #DC2626; /* red-600: 4.8:1 on white (was #EF4444, 3.8:1, failed AA for error text) */
   --color-info: #3B82F6;
 
   /* Fonts — these MUST point at the next/font CSS variables set in layout.tsx.

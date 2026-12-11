@@ -3,7 +3,11 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, ImageIcon, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { fieldClasses } from '@/components/ui/Input';
+import {
+  adminFieldClasses,
+  adminFieldOnTintClasses,
+  tonalButtonClasses,
+} from '../../ui';
 import { CONTENT_ICON_OPTIONS, ContentIcon } from '@/lib/icons';
 import type {
   ContentItem,
@@ -44,28 +48,28 @@ function MediaInput({
   const isVideo = field.type === 'video';
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-start gap-4 rounded-xl border border-warm-gray-200 bg-white p-3">
-        <div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-warm-white">
+    <div className="space-y-4">
+      <div className="flex items-center gap-4 rounded-2xl bg-warm-gray-50 p-3 ring-1 ring-warm-gray-200">
+        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-warm-gray-100 sm:h-[90px] sm:w-[120px]">
           {value.src && !isVideo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={value.src} alt="" className="h-full w-full object-cover" />
           ) : (
-            <span className="flex h-full w-full items-center justify-center text-warm-gray-300">
-              <ImageIcon size={20} />
+            <span className="flex h-full w-full items-center justify-center text-warm-gray-500">
+              <ImageIcon size={22} aria-hidden="true" />
             </span>
           )}
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm text-warm-gray-600">
+          <p className="truncate text-sm font-medium text-warm-gray-800">
             {value.src ? decodeURIComponent(value.src.split('/').pop() ?? '') : 'No file chosen'}
           </p>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={(): void => setPickerOpen(true)}
-              className="rounded-full border border-warm-gray-200 px-3 py-1.5 text-xs font-semibold text-warm-gray-700 transition-colors hover:border-forest-green-400 hover:text-forest-green-700"
+              className={tonalButtonClasses}
             >
               {value.src ? 'Change' : 'Choose'} {isVideo ? 'video' : 'photo'}
             </button>
@@ -76,14 +80,14 @@ function MediaInput({
       {/* Video has no alt text — the poster image carries the description. */}
       {!isVideo && (
         <label className="block">
-          <span className="mb-1.5 block text-xs font-medium text-warm-gray-500">
+          <span className="mb-2 block text-sm font-medium text-warm-gray-700">
             Photo description (for screen readers and search engines)
           </span>
           <input
             type="text"
             value={value.alt}
             onChange={(e): void => onChange({ ...value, alt: e.target.value })}
-            className={cn(fieldClasses, 'py-2.5 text-sm')}
+            className={adminFieldClasses}
             placeholder="Describe what is happening in the photo"
           />
         </label>
@@ -94,6 +98,7 @@ function MediaInput({
         kind={isVideo ? 'video' : 'image'}
         onClose={(): void => setPickerOpen(false)}
         onSelect={(src): void => onChange({ ...value, src })}
+        selected={value.src}
       />
     </div>
   );
@@ -123,45 +128,49 @@ function StringsInput({
   }
 
   return (
-    <div className="space-y-2">
-      {value.map((entry, index) => (
-        <div key={index} className="flex items-start gap-2">
-          {field.input === 'text' ? (
-            <input
-              type="text"
-              value={entry}
-              onChange={(e): void => update(index, e.target.value)}
-              className={cn(fieldClasses, 'py-2.5 text-sm')}
-            />
-          ) : (
-            <textarea
-              value={entry}
-              rows={3}
-              onChange={(e): void => update(index, e.target.value)}
-              className={cn(fieldClasses, 'text-sm')}
-            />
-          )}
-          <div className="flex shrink-0 flex-col gap-1 pt-1">
-            <RowButton label="Move up" onClick={(): void => move(index, -1)} disabled={index === 0}>
-              <ChevronUp size={14} />
-            </RowButton>
-            <RowButton
-              label="Move down"
-              onClick={(): void => move(index, 1)}
-              disabled={index === value.length - 1}
-            >
-              <ChevronDown size={14} />
-            </RowButton>
-            <RowButton
-              label={`Delete ${field.itemNoun}`}
-              danger
-              onClick={(): void => onChange(value.filter((_, i) => i !== index))}
-            >
-              <Trash2 size={14} />
-            </RowButton>
-          </div>
+    <div className="space-y-3">
+      {value.length > 0 && (
+        <div className="space-y-3 rounded-2xl bg-warm-gray-50 p-3 sm:p-4">
+          {value.map((entry, index) => (
+            <div key={index} className="flex flex-col gap-2 sm:flex-row sm:items-start">
+              {field.input === 'text' ? (
+                <input
+                  type="text"
+                  value={entry}
+                  onChange={(e): void => update(index, e.target.value)}
+                  className={adminFieldOnTintClasses}
+                />
+              ) : (
+                <textarea
+                  value={entry}
+                  rows={3}
+                  onChange={(e): void => update(index, e.target.value)}
+                  className={cn(adminFieldOnTintClasses, 'leading-relaxed')}
+                />
+              )}
+              <div className="flex shrink-0 justify-end gap-1.5 sm:pt-1">
+                <RowButton label="Move up" onClick={(): void => move(index, -1)} disabled={index === 0}>
+                  <ChevronUp size={16} />
+                </RowButton>
+                <RowButton
+                  label="Move down"
+                  onClick={(): void => move(index, 1)}
+                  disabled={index === value.length - 1}
+                >
+                  <ChevronDown size={16} />
+                </RowButton>
+                <RowButton
+                  label={`Delete ${field.itemNoun}`}
+                  danger
+                  onClick={(): void => onChange(value.filter((_, i) => i !== index))}
+                >
+                  <Trash2 size={16} />
+                </RowButton>
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
+      )}
       <AddButton label={`Add ${field.itemNoun}`} onClick={(): void => onChange([...value, ''])} />
     </div>
   );
@@ -186,7 +195,7 @@ function LeafInput({
           value={asString(value)}
           placeholder={field.placeholder}
           onChange={(e): void => onChange(e.target.value)}
-          className={cn(fieldClasses, 'py-2.5')}
+          className={adminFieldClasses}
         />
       );
 
@@ -196,7 +205,7 @@ function LeafInput({
           value={asString(value)}
           rows={field.rows ?? 4}
           onChange={(e): void => onChange(e.target.value)}
-          className={fieldClasses}
+          className={cn(adminFieldClasses, 'leading-relaxed')}
         />
       );
 
@@ -205,7 +214,7 @@ function LeafInput({
         <select
           value={asString(value)}
           onChange={(e): void => onChange(e.target.value)}
-          className={cn(fieldClasses, 'py-2.5')}
+          className={adminFieldClasses}
         >
           {field.options.map((option) => (
             <option key={option.value} value={option.value}>
@@ -218,13 +227,13 @@ function LeafInput({
     case 'icon':
       return (
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest-green-50 text-forest-green-600">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-forest-green-50 text-forest-green-700">
             <ContentIcon name={asString(value)} size={18} />
           </span>
           <select
             value={asString(value)}
             onChange={(e): void => onChange(e.target.value)}
-            className={cn(fieldClasses, 'py-2.5')}
+            className={adminFieldClasses}
           >
             {CONTENT_ICON_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -272,54 +281,58 @@ function ListInput({
 
   return (
     <div className="space-y-3">
-      {value.map((row, index) => {
-        const title = asString(row[field.titleKey]) || `${field.itemNoun} ${index + 1}`;
-        return (
-          <div key={index} className="rounded-2xl border border-warm-gray-200 bg-warm-white">
-            <div className="flex items-center gap-2 border-b border-warm-gray-200 px-4 py-3">
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-warm-gray-800">
-                {title}
-              </span>
-              <RowButton label="Move up" onClick={(): void => move(index, -1)} disabled={index === 0}>
-                <ChevronUp size={14} />
-              </RowButton>
-              <RowButton
-                label="Move down"
-                onClick={(): void => move(index, 1)}
-                disabled={index === value.length - 1}
-              >
-                <ChevronDown size={14} />
-              </RowButton>
-              <RowButton
-                label={`Delete ${field.itemNoun}`}
-                danger
-                disabled={atMin}
-                onClick={(): void => onChange(value.filter((_, i) => i !== index))}
-              >
-                <Trash2 size={14} />
-              </RowButton>
-            </div>
-
-            <div className="space-y-4 p-4">
-              {field.fields.map((subField) => (
-                <div key={subField.key}>
-                  <span className="mb-1.5 block text-xs font-semibold text-warm-gray-600">
-                    {subField.label}
+      {value.length > 0 && (
+        <div className="space-y-3 rounded-2xl bg-warm-gray-50 p-2 sm:p-3">
+          {value.map((row, index) => {
+            const title = asString(row[field.titleKey]) || `${field.itemNoun} ${index + 1}`;
+            return (
+              <div key={index} className="rounded-xl bg-white shadow-soft">
+                <div className="flex min-h-14 items-center gap-1.5 border-b border-warm-gray-100 py-2 pr-2 pl-4">
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-warm-gray-900">
+                    {title}
                   </span>
-                  <LeafInput
-                    field={subField}
-                    value={row[subField.key]}
-                    onChange={(next): void => updateRow(index, subField.key, next)}
-                  />
-                  {subField.help && (
-                    <p className="mt-1.5 text-xs text-warm-gray-400">{subField.help}</p>
-                  )}
+                  <RowButton label="Move up" onClick={(): void => move(index, -1)} disabled={index === 0}>
+                    <ChevronUp size={16} />
+                  </RowButton>
+                  <RowButton
+                    label="Move down"
+                    onClick={(): void => move(index, 1)}
+                    disabled={index === value.length - 1}
+                  >
+                    <ChevronDown size={16} />
+                  </RowButton>
+                  <RowButton
+                    label={`Delete ${field.itemNoun}`}
+                    danger
+                    disabled={atMin}
+                    onClick={(): void => onChange(value.filter((_, i) => i !== index))}
+                  >
+                    <Trash2 size={16} />
+                  </RowButton>
                 </div>
-              ))}
-            </div>
-          </div>
-        );
-      })}
+
+                <div className="space-y-5 p-4 sm:p-5">
+                  {field.fields.map((subField) => (
+                    <div key={subField.key}>
+                      <span className="mb-2 block text-sm font-semibold text-warm-gray-800">
+                        {subField.label}
+                      </span>
+                      <LeafInput
+                        field={subField}
+                        value={row[subField.key]}
+                        onChange={(next): void => updateRow(index, subField.key, next)}
+                      />
+                      {subField.help && (
+                        <p className="mt-2 text-sm text-warm-gray-600">{subField.help}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {!atMax && (
         <AddButton
@@ -354,11 +367,11 @@ function RowButton({
       aria-label={label}
       title={label}
       className={cn(
-        'rounded-lg border border-warm-gray-200 bg-white p-1.5 text-warm-gray-500 transition-colors',
-        'disabled:cursor-not-allowed disabled:opacity-35',
+        'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-warm-gray-700 ring-1 ring-warm-gray-200 transition-colors duration-150 sm:h-10 sm:w-10',
+        'disabled:cursor-not-allowed disabled:opacity-40',
         danger
-          ? 'hover:border-error hover:text-error'
-          : 'hover:border-forest-green-400 hover:text-forest-green-700',
+          ? 'hover:text-error hover:ring-error'
+          : 'hover:text-forest-green-700 hover:ring-forest-green-400',
       )}
     >
       {children}
@@ -371,9 +384,9 @@ function AddButton({ label, onClick }: { label: string; onClick: () => void }): 
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 rounded-full border border-dashed border-warm-gray-300 px-4 py-2 text-sm font-semibold text-warm-gray-600 transition-colors hover:border-forest-green-400 hover:text-forest-green-700"
+      className={tonalButtonClasses}
     >
-      <Plus size={15} />
+      <Plus size={16} aria-hidden="true" />
       {label}
     </button>
   );
@@ -399,15 +412,15 @@ export default function FieldInput({
 }: FieldInputProps): React.JSX.Element {
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-warm-gray-700">{field.label}</span>
+      <div className="mb-2 flex min-h-8 items-center justify-between gap-3">
+        <span className="text-sm font-semibold text-warm-gray-800">{field.label}</span>
         {!isOriginal && (
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-warm-gray-400 transition-colors hover:text-forest-green-600"
+            className="-my-2 -mr-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-warm-gray-600 transition-colors hover:text-forest-green-700"
           >
-            <RotateCcw size={12} />
+            <RotateCcw size={14} aria-hidden="true" />
             Reset to original
           </button>
         )}
@@ -423,7 +436,7 @@ export default function FieldInput({
         <LeafInput field={field} value={value as LeafValue} onChange={onChange} />
       )}
 
-      {field.help && <p className="mt-1.5 text-xs text-warm-gray-400">{field.help}</p>}
+      {field.help && <p className="mt-2 text-sm text-warm-gray-600">{field.help}</p>}
     </div>
   );
 }

@@ -4,8 +4,9 @@ Running log of what has shipped, what is blocked, and what is next.
 `CLAUDE.md` is the project brief (architecture, design rules, conventions); this file is the
 timeline. When they disagree, trust this file for *status* and `CLAUDE.md` for *how things work*.
 
-**Last updated**: 2026-12-11
+**Last updated**: 2026-12-11 (evening)
 **Phase**: 1 — feature complete, pre-launch
+**Latest deploy**: `12c71d6` (2026-12-11) — site-wide visual redesign, November Gallery outreaches, Stephen Ceaser testimonial
 **Deployed to**: Vercel, via the GitHub integration on `main` (moved off Netlify 2026-09-09)
 **Domain**: healthystepsfoundation.org — bought, pointed at Vercel, and verified in Resend
 
@@ -15,7 +16,7 @@ timeline. When they disagree, trust this file for *status* and `CLAUDE.md` for *
 
 | # | Blocker | Owner | Status |
 |---|---------|-------|--------|
-| 1 | Real impact statistics | Client | ⛔ Outstanding — placeholder numbers still live. Editable in the CMS (Homepage → Impact numbers), so this no longer needs a developer |
+| 1 | Real impact statistics | Client | 🟡 Editable in `/admin/content` → Homepage → Impact numbers, and the client has started: live shows 100 / 6 / 100 (2026-12-11), changed from 1,050+ / 437+ earlier that day. Confirm these are the real, sourced figures |
 | 2 | Supabase `site_content` table + `site-media` bucket | User | ✅ **Working** — confirmed indirectly on 2026-08-29: the live homepage renders a CMS-saved image served from Supabase Storage (that is what tripped Netlify's secrets scan). Saves and uploads are real |
 | 3 | Resend env vars in Vercel | User | 🟡 Nearly done — the API key exists and healthystepsfoundation.org is verified in Resend. Remaining: set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` (e.g. `Healthy Steps Foundation <giving@healthystepsfoundation.org>`) in the Vercel dashboard and redeploy. Claude cannot do this: the Vercel account connected to its session is a different one and does not contain this project |
 | 4 | Verify Vercel env vars + cron jobs | User | 🟡 Deploys themselves are proven: pushes to `main` reach healthystepsfoundation.org within ~1 minute (the Gallery commit `8a51164`, 2026-10-15; the 2026-09-22 donate commits before it). Still unconfirmed: `CRON_SECRET` is set — it gates **two** cron routes (reminders + the Supabase keep-alive) — and both cron jobs show green under Cron Jobs |
@@ -55,7 +56,27 @@ Everything else needed for launch is built.
 
 ## Timeline
 
-### 2026-12-11 (later) — Visible redesign of every page + Stephen Ceaser testimonial
+### 2026-12-11 (evening) — Admin panel redesign, December news letter (not yet committed)
+
+- **Admin redesign** (`src/app/admin/**`, styling and layout only): forest-green app bar with the
+  logo and an amber current-item rule; branded split-screen login with a field photo; the page list
+  as grouped panels across the width (Pages | Programs + Shared) with edited/not-edited pills instead
+  of 19 identical cards; the editor gets a sticky section index (jumps to and opens a section) beside
+  a wider form, sections as white cards, 48–52px filled fields, tonal secondary buttons, Save as the
+  one amber button (docked at the bottom on phones); media picker as a bottom sheet on phones;
+  donations as one card with status pills, and stacked rows on phones. New: `admin/ui.ts`,
+  `admin/PageHeader.tsx`. Behaviour unchanged — a scripted check (edit a field, unsaved count, Save
+  against an unreachable test database, error shown, edit kept) gives identical output before and
+  after. Audited locally with a test-only password and the database URL pointed at nothing, so no
+  real data was read or written.
+- **`--color-error`** changed from #EF4444 (3.8:1 on white) to #DC2626 (4.8:1): error text on the
+  admin and the public forms now passes AA.
+- **December news**: the Director's December 2026 letter added verbatim as the newest
+  `NEWS_UPDATES` entry (title "December 2026", dated 2026-12-11, photo from the 21 Nov Makerere Kikoni
+  distribution). The shared "Dear Friends," greeting still shows above it (CMS field, News → Opening
+  greeting) even though this letter does not open with it.
+
+### 2026-12-11 (later) — Visible redesign of every page + Stephen Ceaser testimonial (`12c71d6`, live)
 
 The owner saw the first pass as "no change" outside the Gallery (it was mostly motion and polish).
 This round changes how every page looks, with the wording untouched:
@@ -77,9 +98,10 @@ This round changes how every page looks, with the wording untouched:
 
 Verified: typecheck, lint (4 pre-existing only), `test:cms`, build; a wording diff of 12 pages against
 the previous commit built locally shows the only change is the new testimonial; 11 pages × 360/390/1440
-with no sideways scroll. ⚠️ Locally, hero photos with `WhatsApp%20Image…` names return 400 from the
-image optimiser (Programs, Contact, Staff heroes looked empty) — Vercel serves the same URLs with 200,
-so check those heroes on the live site after deploy.
+with no sideways scroll. Locally, hero photos with `WhatsApp%20Image…` names return 400 from the
+image optimiser (Programs, Contact, Staff heroes looked empty); this is local-only. **Checked live after
+deploy:** those images return 200 and the three heroes and the Staff team photo display (screenshots).
+**Deployed:** pushed to `main`, live ~40 s later; all 11 main pages return 200.
 
 ### 2026-12-11 — November outreaches in the Gallery + UI/UX upgrade (phases A–D), live as `085b5dd`
 

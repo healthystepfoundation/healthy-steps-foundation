@@ -42,12 +42,13 @@ export default function LoginForm(): React.JSX.Element {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
       <Input
         id="password"
         type="password"
         label="Admin Password"
         placeholder="••••••••"
+        className="h-13"
         error={errors.password?.message}
         {...register('password')}
       />

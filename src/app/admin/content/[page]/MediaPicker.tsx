@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Search, Upload, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { fieldClasses } from '@/components/ui/Input';
+import { adminFieldClasses } from '../../ui';
 
 export interface MediaAsset {
   src: string;
@@ -18,6 +18,8 @@ interface MediaPickerProps {
   kind: 'image' | 'video';
   onClose: () => void;
   onSelect: (src: string) => void;
+  /** The file currently in the field — only used to highlight its tile. */
+  selected?: string;
 }
 
 // Shared across every picker on the page — the list is identical for all of
@@ -29,6 +31,7 @@ export default function MediaPicker({
   kind,
   onClose,
   onSelect,
+  selected,
 }: MediaPickerProps): React.JSX.Element | null {
   const [assets, setAssets] = useState<MediaAsset[]>(cachedAssets ?? []);
   const [loading, setLoading] = useState(cachedAssets === null);
@@ -105,48 +108,50 @@ export default function MediaPicker({
     .filter((asset) => asset.label.toLowerCase().includes(query.toLowerCase()));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-warm-gray-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-6">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-warm-gray-900/60 p-0 sm:items-center sm:p-6">
       <div
         role="dialog"
         aria-modal="true"
         aria-label={kind === 'video' ? 'Choose a video' : 'Choose a photo'}
-        className="flex h-[85vh] w-full max-w-3xl flex-col rounded-t-3xl bg-white shadow-float sm:h-[80vh] sm:rounded-3xl"
+        className="flex h-[88dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] shadow-float sm:h-[80vh] sm:rounded-3xl sm:pb-0"
       >
-        <div className="flex items-center justify-between border-b border-warm-gray-100 p-5">
-          <h2 className="font-serif text-lg font-bold text-warm-gray-900">
+        <span className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-warm-gray-200 sm:hidden" aria-hidden="true" />
+        <div className="flex items-center justify-between gap-3 border-b border-warm-gray-100 px-5 py-3 sm:px-6 sm:py-4">
+          <h2 className="font-serif text-xl font-bold text-warm-gray-900">
             {kind === 'video' ? 'Choose a video' : 'Choose a photo'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-full p-2 text-warm-gray-400 transition-colors hover:bg-warm-white hover:text-warm-gray-900"
+            className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-warm-gray-700 transition-colors hover:bg-warm-gray-100 hover:text-warm-gray-900"
           >
-            <X size={18} />
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex flex-col gap-3 border-b border-warm-gray-100 p-5 sm:flex-row">
+        <div className="flex flex-col gap-3 border-b border-warm-gray-100 px-5 py-4 sm:flex-row sm:px-6">
           <div className="relative flex-1">
             <Search
               size={16}
-              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-warm-gray-400"
+              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-warm-gray-600"
+              aria-hidden="true"
             />
             <input
               type="search"
               value={query}
               onChange={(e): void => setQuery(e.target.value)}
               placeholder="Search by name"
-              className={cn(fieldClasses, 'py-2.5 pl-10')}
+              className={cn(adminFieldClasses, 'pl-11')}
             />
           </div>
           <label
             className={cn(
-              'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-forest-green-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-green-700',
+              'inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-forest-green-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-forest-green-800 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest-green-600',
               uploading && 'pointer-events-none opacity-60',
             )}
           >
-            <Upload size={16} />
+            <Upload size={16} aria-hidden="true" />
             {uploading ? 'Uploading…' : 'Upload new'}
             <input
               ref={fileInputRef}
@@ -159,51 +164,60 @@ export default function MediaPicker({
         </div>
 
         {error && (
-          <p role="alert" className="border-b border-warm-gray-100 px-5 py-3 text-sm text-error">
+          <p role="alert" className="border-b border-warm-gray-100 px-5 py-3 text-sm text-error sm:px-6">
             {error}
           </p>
         )}
 
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto bg-warm-gray-50 p-4 sm:p-6">
           {loading ? (
-            <p className="text-sm text-warm-gray-500">Loading…</p>
+            <p className="text-sm text-warm-gray-600">Loading…</p>
           ) : visible.length === 0 ? (
-            <p className="text-sm text-warm-gray-500">
+            <p className="text-sm text-warm-gray-600">
               Nothing here yet. Use &ldquo;Upload new&rdquo; to add {kind === 'video' ? 'a video' : 'a photo'}.
             </p>
           ) : (
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {visible.map((asset) => (
-                <li key={asset.src}>
-                  <button
-                    type="button"
-                    onClick={(): void => {
-                      onSelect(asset.src);
-                      onClose();
-                    }}
-                    className="group w-full overflow-hidden rounded-xl border border-warm-gray-200 text-left transition-all hover:border-forest-green-400 hover:shadow-lift"
-                  >
-                    <span className="block aspect-[4/3] overflow-hidden bg-warm-white">
-                      {asset.kind === 'image' ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={asset.src}
-                          alt=""
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <span className="flex h-full w-full items-center justify-center text-xs text-warm-gray-400">
-                          Video
-                        </span>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+              {visible.map((asset) => {
+                const isSelected = Boolean(selected) && asset.src === selected;
+                return (
+                  <li key={asset.src}>
+                    <button
+                      type="button"
+                      onClick={(): void => {
+                        onSelect(asset.src);
+                        onClose();
+                      }}
+                      aria-pressed={isSelected}
+                      className={cn(
+                        'w-full overflow-hidden rounded-xl bg-white text-left shadow-soft transition-shadow duration-150',
+                        isSelected
+                          ? 'ring-[3px] ring-amber-400'
+                          : 'ring-1 ring-warm-gray-200 hover:ring-2 hover:ring-forest-green-400',
                       )}
-                    </span>
-                    <span className="block truncate px-3 py-2 text-xs text-warm-gray-600">
-                      {asset.label}
-                    </span>
-                  </button>
-                </li>
-              ))}
+                    >
+                      <span className="block aspect-[4/3] overflow-hidden bg-warm-gray-100">
+                        {asset.kind === 'image' ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={asset.src}
+                            alt=""
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center text-xs text-warm-gray-600">
+                            Video
+                          </span>
+                        )}
+                      </span>
+                      <span className="block truncate px-3 py-2.5 text-xs font-medium text-warm-gray-700">
+                        {asset.label}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>

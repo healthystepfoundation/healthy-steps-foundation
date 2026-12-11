@@ -2,15 +2,16 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ArrowDown } from 'lucide-react';
 import EventChapter, { type EventChapterProps } from '@/components/gallery/EventChapter';
+import GalleryNav from '@/components/gallery/GalleryNav';
 import { getPageContent } from '@/lib/cms/content';
 import { sectionHidden } from '@/lib/cms/merge';
-import { gallerySchema, type GalleryContent } from '@/lib/cms/pages/gallery';
+import { EVENT_SLOTS, gallerySchema, type GalleryContent } from '@/lib/cms/pages/gallery';
 import type { ContentItem, MediaValue } from '@/lib/cms/types';
 
 export const metadata: Metadata = {
   title: 'Gallery | Healthy Steps Foundation',
   description:
-    'Photos and videos from Healthy Steps Foundation outreaches in Uganda, including the October 2026 back-to-school events.',
+    'Photos and videos from Healthy Steps Foundation outreaches in Uganda, including the 2026 back-to-school outreaches and November food distributions.',
 };
 
 /** List rows hold `{ photo }`; drop any row whose photo was never filled in. */
@@ -30,41 +31,30 @@ function shortDate(iso: string): string {
 
 type Chapter = Omit<EventChapterProps, 'tone'>;
 
+/**
+ * Every visible slot, newest outreach first. Slots are sorted by their date so
+ * staff can put a new outreach in whichever slot is free; a slot with a date
+ * that is not YYYY-MM-DD sinks to the bottom rather than breaking the page.
+ */
 function chapters(content: GalleryContent): Chapter[] {
-  const slots: { group: string; chapter: Chapter }[] = [
-    {
-      group: 'event1',
-      chapter: {
-        id: 'outreach-1',
-        title: content.event1Title,
-        date: content.event1Date,
-        place: content.event1Place,
-        text: content.event1Text,
-        video: content.event1Video,
-        poster: content.event1Poster,
-        videoCaption: content.event1VideoCaption,
-        photos: photosOf(content.event1Photos),
-      },
-    },
-    {
-      group: 'event2',
-      chapter: {
-        id: 'outreach-2',
-        title: content.event2Title,
-        date: content.event2Date,
-        place: content.event2Place,
-        text: content.event2Text,
-        video: content.event2Video,
-        poster: content.event2Poster,
-        videoCaption: content.event2VideoCaption,
-        photos: photosOf(content.event2Photos),
-      },
-    },
-  ];
+  const sortKey = (iso: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(iso.trim()) ? iso.trim() : '');
 
-  return slots
-    .filter(({ group }) => !sectionHidden(content, group))
-    .map(({ chapter }) => chapter);
+  return EVENT_SLOTS.filter((n) => !sectionHidden(content, `event${n}`))
+    .map(
+      (n): Chapter => ({
+        id: `outreach-${n}`,
+        title: content[`event${n}Title`],
+        date: content[`event${n}Date`],
+        place: content[`event${n}Place`],
+        text: content[`event${n}Text`],
+        video: content[`event${n}Video`],
+        poster: content[`event${n}Poster`],
+        videoCaption: content[`event${n}VideoCaption`],
+        photos: photosOf(content[`event${n}Photos`]),
+      }),
+    )
+    .filter((chapter) => chapter.photos.length > 0 || chapter.video.src.trim() !== '')
+    .sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date)));
 }
 
 export default async function GalleryPage(): Promise<React.JSX.Element> {
@@ -100,14 +90,17 @@ export default async function GalleryPage(): Promise<React.JSX.Element> {
 
           {/* Jump straight to an outreach */}
           {visibleChapters.length > 1 && (
-            <nav aria-label="Outreaches on this page" className="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row">
+            <nav
+              aria-label="Outreaches on this page"
+              className="mt-10 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            >
               {visibleChapters.map((chapter) => {
                 const thumb = chapter.photos[0] ?? chapter.poster;
                 return (
                   <a
                     key={chapter.id}
                     href={`#${chapter.id}`}
-                    className="group flex flex-1 items-center gap-3 rounded-2xl bg-white/10 p-2 pr-4 ring-1 ring-white/15 backdrop-blur-sm transition-colors hover:bg-white/15"
+                    className="group flex min-w-0 items-center gap-3 rounded-2xl bg-forest-green-900/60 p-2 pr-4 ring-1 ring-white/15 transition-[background-color,scale] duration-200 hover:bg-forest-green-900/80 active:scale-[0.98]"
                   >
                     <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
                       <Image src={thumb.src} alt="" fill className="object-cover" sizes="56px" />
@@ -116,7 +109,7 @@ export default async function GalleryPage(): Promise<React.JSX.Element> {
                       <span className="block text-xs font-semibold tracking-widest text-amber-300 uppercase">
                         {shortDate(chapter.date)}
                       </span>
-                      <span className="block truncate text-sm font-medium text-white">
+                      <span className="block text-sm leading-snug font-medium text-white line-clamp-2">
                         {chapter.place || chapter.title}
                       </span>
                     </span>
@@ -132,10 +125,18 @@ export default async function GalleryPage(): Promise<React.JSX.Element> {
         </div>
       </section>
 
-      {/* One chapter per outreach, alternating dark and light */}
+      {/* One chapter per outreach, newest first, alternating dark and light */}
       {visibleChapters.map((chapter, i) => (
         <EventChapter key={chapter.id} {...chapter} tone={i % 2 === 0 ? 'dark' : 'light'} />
       ))}
+
+      <GalleryNav
+        items={visibleChapters.map((chapter) => ({
+          id: chapter.id,
+          date: shortDate(chapter.date),
+          place: chapter.place || chapter.title,
+        }))}
+      />
     </>
   );
 }

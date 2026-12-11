@@ -7,10 +7,13 @@ type ButtonSize = 'sm' | 'md' | 'lg';
 // Flat fills and plain color transitions on purpose: no gradients, sheen
 // sweeps, glows or hover lift. Buttons on established nonprofit sites sit
 // still and change color — decoration on a donate button reads as artifice.
+// The one movement is press feedback: a 3% shrink while held, so a tap feels
+// received. It is not a hover effect and never plays on its own.
 const baseClasses =
   'relative font-semibold tracking-tight inline-flex items-center justify-center gap-2 ' +
-  'rounded-full whitespace-nowrap select-none ' +
-  'transition-colors duration-200 ' +
+  'rounded-full whitespace-nowrap select-none touch-manipulation ' +
+  'transition-[color,background-color,border-color,scale] duration-150 ' +
+  'active:scale-[0.97] disabled:active:scale-100 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'disabled:opacity-50 disabled:cursor-not-allowed';
 

@@ -37,7 +37,7 @@ export default function ContactForm(): React.JSX.Element {
 
   if (isSuccess) {
     return (
-      <div className="bg-white rounded-2xl p-10 shadow-md text-center">
+      <div className="bg-white rounded-2xl p-10 shadow-soft text-center">
         <div className="w-16 h-16 bg-forest-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle size={32} className="text-forest-green-500" />
         </div>

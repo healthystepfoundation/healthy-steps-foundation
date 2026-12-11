@@ -66,7 +66,7 @@ export default async function GetHelpPage(): Promise<React.JSX.Element> {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {content.hours.map((entry, i) => (
               <FadeUp key={i} delay={i * 0.07}>
-                <div className="flex gap-4 items-start bg-white rounded-2xl p-6 shadow-md h-full">
+                <div className="flex gap-4 items-start bg-white rounded-2xl p-6 shadow-soft h-full">
                   <div className="w-10 h-10 bg-forest-green-500 rounded-lg flex items-center justify-center shrink-0">
                     <Clock size={18} className="text-white" />
                   </div>

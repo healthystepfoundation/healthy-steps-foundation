@@ -17,7 +17,7 @@ const rise: Variants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay: 0.1 + i * 0.1, ease: [0.16, 1, 0.3, 1] as const },
+    transition: { duration: 0.8, delay: 0.1 + i * 0.09, ease: [0.23, 1, 0.32, 1] as const },
   }),
 };
 
@@ -66,7 +66,7 @@ export default function HeroSection({ content }: { content: HomeContent }): Reac
             variants={rise}
             initial="hidden"
             animate="visible"
-            className="mb-8 font-serif text-4xl leading-tight font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+            className="mb-6 font-serif text-4xl leading-[1.12] font-bold tracking-tight text-white sm:mb-8 sm:text-5xl lg:text-6xl"
           >
             {content.heroHeadline}
           </motion.h1>
@@ -77,7 +77,7 @@ export default function HeroSection({ content }: { content: HomeContent }): Reac
             variants={rise}
             initial="hidden"
             animate="visible"
-            className="mb-10 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl"
+            className="mb-8 max-w-xl text-[1.0625rem] leading-relaxed text-white/90 sm:mb-10 sm:text-xl"
           >
             {content.heroLead}
           </motion.p>
@@ -95,17 +95,20 @@ export default function HeroSection({ content }: { content: HomeContent }): Reac
             </ButtonLink>
           </motion.div>
 
-          {/* Trust indicators — a quiet line of text, not a row of chips */}
+          {/* Trust indicators — a quiet line of text, not a row of chips. Every
+              item carries its own dot, so when the line wraps on a phone no row
+              starts with a stray separator. Two tidy columns on small phones. */}
           <motion.ul
             custom={3}
             variants={rise}
             initial="hidden"
             animate="visible"
-            className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/80"
+            className="mt-10 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-white/80 sm:mt-12 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6"
           >
-            {content.heroTrustPoints.map((item, i) => (
-              <li key={item} className="flex items-center gap-3">
-                {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-amber-400/80" />}
+            {content.heroTrustPoints.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 leading-snug">
+                {/* Pinned to the first line's middle, so a wrapped item keeps its dot at the top */}
+                <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-amber-400" />
                 {item}
               </li>
             ))}

@@ -12,7 +12,7 @@ export default function ProgramCard({ program }: ProgramCardProps): React.JSX.El
   return (
     <Link
       href={`/programs/${program.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-warm-gray-200/70 shadow-soft transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-float hover:ring-forest-green-200"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-warm-gray-200/70 shadow-soft transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-float hover:ring-forest-green-200"
     >
       {/* Photo */}
       <div className="relative aspect-[16/10] overflow-hidden bg-forest-green-100">
@@ -27,7 +27,7 @@ export default function ProgramCard({ program }: ProgramCardProps): React.JSX.El
         <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/70 via-forest-green-900/10 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
 
         {/* Icon chip — fills with forest green on hover */}
-        <div className="absolute bottom-4 left-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-transparent group-hover:bg-amber-500 group-hover:text-warm-gray-900">
+        <div className="absolute bottom-4 left-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-transparent group-hover:bg-amber-500 group-hover:text-warm-gray-900">
           <ProgramIcon name={program.icon} size={20} />
         </div>
       </div>
@@ -43,7 +43,7 @@ export default function ProgramCard({ program }: ProgramCardProps): React.JSX.El
 
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-forest-green-600">Learn more</span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest-green-50 text-forest-green-600 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-forest-green-500 group-hover:text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest-green-50 text-forest-green-600 transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-forest-green-500 group-hover:text-white">
             <ArrowUpRight size={17} />
           </span>
         </div>

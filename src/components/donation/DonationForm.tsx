@@ -166,9 +166,9 @@ export default function DonationForm({
                 <label key={t} className="flex-1 cursor-pointer">
                   <input type="radio" value={t} className="sr-only" {...register('type')} />
                   <div className={cn(
-                    'py-3 px-4 rounded-xl border-2 text-center font-semibold text-sm transition-all duration-200',
+                    'py-3 px-4 rounded-xl border-2 text-center font-semibold text-sm transition duration-200 active:scale-[0.97]',
                     watchType === t
-                      ? 'border-forest-green-500 bg-forest-green-50 text-forest-green-700 shadow-sm'
+                      ? 'border-forest-green-500 bg-forest-green-50 text-forest-green-700 shadow-soft'
                       : 'border-warm-gray-200 text-warm-gray-500 hover:border-warm-gray-300',
                   )}>
                     {t === 'one-time' ? 'One-Time' : 'Recurring'}
@@ -190,7 +190,7 @@ export default function DonationForm({
                   <label key={f} className="flex-1 cursor-pointer">
                     <input type="radio" value={f} className="sr-only peer" {...register('recurringFrequency')} />
                     <div className={cn(
-                      'py-2 px-3 rounded-xl border-2 text-center font-medium text-sm transition-all duration-200 capitalize',
+                      'py-2 px-3 rounded-xl border-2 text-center font-medium text-sm transition duration-200 active:scale-[0.97] capitalize',
                       'peer-checked:border-forest-green-500 peer-checked:bg-forest-green-50 peer-checked:text-forest-green-700',
                       'border-warm-gray-200 text-warm-gray-500 hover:border-warm-gray-300',
                     )}>

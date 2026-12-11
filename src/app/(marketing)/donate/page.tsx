@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Suspense } from 'react';
-import { RefreshCw, Mail, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import DonatePageClient from './DonatePageClient';
 import { ORG } from '@/lib/constants';
 import { ContentIcon } from '@/lib/icons';
@@ -67,20 +67,31 @@ export default async function DonatePage(): Promise<React.JSX.Element> {
       </section>
 
       {/* Main content — form + sidebar */}
-      <section className="py-16 px-6 bg-warm-white">
+      <section className="bg-warm-white px-4 py-12 sm:px-6 sm:py-16">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
 
             {/* Donation Form — takes 2/3 width, or all of it without the sidebar */}
-            <div className={cn('bg-white rounded-2xl shadow-md p-8', showSidebar ? 'lg:col-span-2' : 'lg:col-span-3')}>
+            <div className={cn('bg-white rounded-2xl shadow-soft p-5 sm:p-8', showSidebar ? 'lg:col-span-2' : 'lg:col-span-3')}>
               <div className="w-10 h-0.5 bg-amber-500 mb-4" />
               <h2 className="text-2xl font-bold font-serif text-warm-gray-900 mb-2">
                 {content.formTitle}
               </h2>
               <p className="text-warm-gray-500 text-sm mb-8">{content.formLead}</p>
               <Suspense fallback={
-                <div className="flex items-center justify-center py-16 text-warm-gray-400">
-                  <RefreshCw size={20} className="animate-spin mr-2" /> Loading...
+                // Placeholder blocks in the shape of the form, rather than a spinner
+                <div className="animate-pulse space-y-4" aria-busy="true" aria-label="Loading the donation form">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="h-20 rounded-xl bg-warm-gray-100" />
+                    <div className="h-20 rounded-xl bg-warm-gray-100" />
+                  </div>
+                  <div className="h-11 rounded-xl bg-warm-gray-100" />
+                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <div key={i} className="h-11 rounded-lg bg-warm-gray-100" />
+                    ))}
+                  </div>
+                  <div className="h-40 rounded-xl bg-warm-gray-100" />
                 </div>
               }>
                 <DonatePageClient copy={formCopy} />
@@ -89,7 +100,9 @@ export default async function DonatePage(): Promise<React.JSX.Element> {
 
             {/* Sidebar — takes 1/3 width */}
             {showSidebar && (
-            <div className="space-y-6">
+            // Stays in view beside the long form on laptops, so help and the
+            // security note are never more than a glance away
+            <div className="space-y-6 lg:sticky lg:top-28">
 
               {/* Secure Giving — replaces the former "Two Ways to Give" and
                   "Safe & Transparent" cards (client direction) */}
@@ -108,10 +121,10 @@ export default async function DonatePage(): Promise<React.JSX.Element> {
               <div className="bg-amber-50 rounded-2xl p-6 border border-amber-100">
                 <h3 className="font-bold text-warm-gray-900 mb-3">{content.questionsTitle}</h3>
                 <p className="text-warm-gray-500 text-sm mb-4">{content.questionsText}</p>
-                <div className="space-y-2">
+                <div className="-my-1.5">
                   <a
                     href={`mailto:${ORG.email}`}
-                    className="flex items-center gap-2 text-forest-green-600 text-sm hover:text-forest-green-700 transition-colors font-medium"
+                    className="flex min-h-11 items-center gap-2 break-all text-forest-green-600 text-sm hover:text-forest-green-700 transition-colors font-medium"
                   >
                     <Mail size={15} /> {ORG.email}
                   </a>
@@ -119,7 +132,7 @@ export default async function DonatePage(): Promise<React.JSX.Element> {
                     <a
                       key={num}
                       href={`tel:${num}`}
-                      className="flex items-center gap-2 text-forest-green-600 text-sm hover:text-forest-green-700 transition-colors font-medium"
+                      className="flex min-h-11 items-center gap-2 break-all text-forest-green-600 text-sm hover:text-forest-green-700 transition-colors font-medium"
                     >
                       <Phone size={15} /> {num}
                     </a>

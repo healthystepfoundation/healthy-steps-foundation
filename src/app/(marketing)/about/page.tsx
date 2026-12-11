@@ -70,7 +70,7 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
             </FadeUp>
 
             <FadeUp delay={0.15}>
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-float">
                 <Image
                   src={content.storyImage.src}
                   alt={content.storyImage.alt}
@@ -97,7 +97,7 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
           </FadeUp>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <FadeUp>
-              <div className="bg-white rounded-2xl p-10 shadow-md border-t-4 border-forest-green-500 h-full">
+              <div className="bg-white rounded-2xl p-10 shadow-soft border-t-4 border-forest-green-500 h-full">
                 <div className="w-12 h-12 bg-forest-green-50 rounded-xl flex items-center justify-center mb-6">
                   <Eye size={24} className="text-forest-green-500" />
                 </div>
@@ -109,7 +109,7 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
             </FadeUp>
 
             <FadeUp delay={0.15}>
-              <div className="bg-white rounded-2xl p-10 shadow-md border-t-4 border-amber-500 h-full">
+              <div className="bg-white rounded-2xl p-10 shadow-soft border-t-4 border-amber-500 h-full">
                 <div className="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mb-6">
                   <Target size={24} className="text-amber-500" />
                 </div>
@@ -123,7 +123,7 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
 
           {/* Photo carried over from the removed Where We Work section */}
           <FadeUp delay={0.2}>
-            <div className="relative aspect-[4/3] sm:aspect-[16/9] rounded-2xl overflow-hidden shadow-xl mt-8">
+            <div className="relative aspect-[4/3] sm:aspect-[16/9] rounded-2xl overflow-hidden shadow-float mt-8">
               <Image
                 src={content.purposeImage.src}
                 alt={content.purposeImage.alt}

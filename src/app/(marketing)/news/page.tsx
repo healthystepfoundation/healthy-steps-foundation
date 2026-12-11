@@ -153,7 +153,7 @@ export default async function NewsPage(): Promise<React.JSX.Element> {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <FadeUp delay={0.08}>
-              <div className="bg-white rounded-2xl p-8 shadow-md h-full flex flex-col">
+              <div className="bg-white rounded-2xl p-8 shadow-soft h-full flex flex-col">
                 <h3 className="font-bold text-warm-gray-900 text-lg mb-2">
                   {content.giveOnlineTitle}
                 </h3>
@@ -164,7 +164,7 @@ export default async function NewsPage(): Promise<React.JSX.Element> {
             </FadeUp>
 
             <FadeUp delay={0.16}>
-              <div className="bg-white rounded-2xl p-8 shadow-md h-full flex flex-col">
+              <div className="bg-white rounded-2xl p-8 shadow-soft h-full flex flex-col">
                 <h3 className="font-bold text-warm-gray-900 text-lg mb-2">
                   {content.giveCheckTitle}
                 </h3>

@@ -1,15 +1,19 @@
 import { image, list, text, textarea, video, media } from '../fields';
-import type { ContentItem, ListField, MediaValue, PageSchema } from '../types';
+import type { ContentItem, FieldGroup, ListField, MediaValue, PageSchema } from '../types';
 
 /**
- * The Gallery page: one "chapter" per outreach, each a video plus a photo grid.
+ * The Gallery page: one "chapter" per outreach, each an optional video plus a
+ * photo grid.
  *
- * The two chapters are fixed slots rather than a list of events because a list
- * row cannot hold a list of its own (the editor's lists are one level deep). To
- * feature a newer outreach, staff overwrite the first slot and move the older
- * one down; adding a third slot is a small developer change in this file and
- * `gallery/page.tsx`.
+ * The chapters are fixed slots rather than a list of events because a list row
+ * cannot hold a list of its own (the editor's lists are one level deep). The
+ * page sorts the slots by date, newest first, so staff never have to shuffle
+ * content between slots: to feature a new outreach, overwrite the oldest slot.
+ * Adding a slot means adding its keys here and its number to `EVENT_SLOTS`.
  */
+export const EVENT_SLOTS = [1, 2, 3, 4] as const;
+export type EventSlot = (typeof EVENT_SLOTS)[number];
+
 export type GalleryContent = {
   heroEyebrow: string;
   heroTitle: string;
@@ -33,10 +37,30 @@ export type GalleryContent = {
   event2Poster: MediaValue;
   event2VideoCaption: string;
   event2Photos: ContentItem[];
+
+  event3Title: string;
+  event3Date: string;
+  event3Place: string;
+  event3Text: string;
+  event3Video: MediaValue;
+  event3Poster: MediaValue;
+  event3VideoCaption: string;
+  event3Photos: ContentItem[];
+
+  event4Title: string;
+  event4Date: string;
+  event4Place: string;
+  event4Text: string;
+  event4Video: MediaValue;
+  event4Poster: MediaValue;
+  event4VideoCaption: string;
+  event4Photos: ContentItem[];
 };
 
 const HV = '/images/events/2026-10-10-humble-vessel';
 const UW = '/images/events/2026-10-03-ujumbe-wa-upendo';
+const MK = '/images/events/2026-11-21-makerere-kikoni';
+const UW2 = '/images/events/2026-11-14-ujumbe-wa-upendo';
 
 function photos(entries: [string, string][]): ContentItem[] {
   return entries.map(([src, alt]) => ({ photo: media(src, alt) }));
@@ -115,21 +139,107 @@ const defaults: GalleryContent = {
     [`${UW}/little-boy.jpg`, 'A little boy playing with a small toy'],
     [`${UW}/team.jpg`, 'The Healthy Steps team together under the outreach tent'],
   ]),
+
+  // Slots 3 and 4 hold the November food distributions. Neither came with a
+  // video, so the chapter shows the story and photos only.
+  event3Title: 'Food Distribution at Makerere Kikoni',
+  event3Date: '2026-11-21',
+  event3Place: 'Makerere Kikoni',
+  event3Text:
+    'Families in Makerere Kikoni came together to receive food bags packed with maize flour, cooking oil and other staples. Our team registered each family by name and spent time with mothers and their children as the bags were handed out.',
+  event3Video: media('', ''),
+  event3Poster: media(
+    `${MK}/families-with-food-bags.jpg`,
+    'Women and mothers standing in a line with their green Healthy Steps food bags in front of the Healthy Steps banner',
+  ),
+  event3VideoCaption: '',
+  event3Photos: photos([
+    [`${MK}/families-with-food-bags.jpg`, 'Women and mothers standing in a line with their green Healthy Steps food bags in front of the Healthy Steps banner'],
+    [`${MK}/volunteer-hugs-mother.jpg`, 'A Healthy Steps volunteer in a yellow T-shirt hugging a mother who carries her baby on her back and a food bag in her hand'],
+    [`${MK}/mother-baby-food-bag.jpg`, 'A smiling mother carrying her baby on her back and a green food bag beside the Healthy Steps banner'],
+    [`${MK}/group-by-banner.jpg`, 'Families gathered by the Healthy Steps banner, each holding a food bag'],
+    [`${MK}/team-speaking-with-mothers.jpg`, 'A Healthy Steps team member talking with three women in the courtyard'],
+    [`${MK}/registration-line.jpg`, 'Families queueing across the courtyard while team members check names on the list'],
+    [`${MK}/walking-home.jpg`, 'Women walking home up a dirt road carrying their green food bags'],
+    [`${MK}/volunteer-with-mother.jpg`, 'A Healthy Steps volunteer smiling beside a mother holding her child and a food bag'],
+    [`${MK}/team-laughing.jpg`, 'Two Healthy Steps team members sharing a laugh during the outreach'],
+    [`${MK}/food-bag-contents.jpg`, 'The contents of a food bag laid out: maize flour, cooking oil and other staples'],
+    [`${MK}/mother-carrying-baby.jpg`, 'A young mother carrying her baby on her back in a sling'],
+    [`${MK}/packing-food-bags.jpg`, 'Team members preparing rows of food bags on the veranda'],
+    [`${MK}/checking-the-list.jpg`, 'Women checking their names on the registration list'],
+    [`${MK}/handing-bag-to-child.jpg`, 'A volunteer handing a food bag down the steps to a small boy and his mother'],
+    [`${MK}/food-bags-ready.jpg`, 'Rows of packed green food bags waiting on the veranda before the outreach'],
+  ]),
+
+  event4Title: 'Food Distribution with Ujumbe Wa Upendo',
+  event4Date: '2026-11-14',
+  event4Place: 'Ujumbe Wa Upendo',
+  event4Text:
+    'We returned to Ujumbe Wa Upendo for a food distribution. The team began in prayer, families were registered by name, and food bags with maize flour and other staples were handed out to each household.',
+  event4Video: media('', ''),
+  event4Poster: media(
+    `${UW2}/girl-praying.jpg`,
+    'A girl with her hands together in prayer among the gathered families',
+  ),
+  event4VideoCaption: '',
+  event4Photos: photos([
+    [`${UW2}/girl-praying.jpg`, 'A girl with her hands together in prayer among the gathered families'],
+    [`${UW2}/team-prayer.jpg`, 'The Healthy Steps team standing arm in arm in prayer before the outreach'],
+    [`${UW2}/gathering-at-gate.jpg`, 'Families gathered outside the Ujumbe Wa Upendo gate while the team addresses them'],
+    [`${UW2}/calling-names.jpg`, 'A team member reading names from the list to a large crowd in the street'],
+    [`${UW2}/crowd-at-tent.jpg`, 'A large crowd of families waiting in the courtyard beside the outreach tent'],
+    [`${UW2}/bags-from-car.jpg`, 'A team member lifting green food bags out of a car boot'],
+    [`${UW2}/team-with-families.jpg`, 'Healthy Steps team members standing with families holding their food bags in the street'],
+    [`${UW2}/prayer-children.jpg`, 'Children and mothers bowing their heads in prayer outside Ujumbe Wa Upendo'],
+    [`${UW2}/flour-packet.jpg`, 'A team member holding up a packet of maize flour from the food bags'],
+    [`${UW2}/team-with-recipient.jpg`, 'Two team members smiling with a man holding his food bag'],
+    [`${UW2}/woman-two-bags.jpg`, 'A young woman lifting two full food bags'],
+    [`${UW2}/team-at-car.jpg`, 'Team members unloading food bags from the car'],
+    [`${UW2}/seated-under-tent.jpg`, 'Women seated on plastic chairs under the outreach tent'],
+    [`${UW2}/carrying-bags.jpg`, 'Team members carrying food bags out to the waiting families'],
+    [`${UW2}/handing-over-bag.jpg`, 'A team member handing a food bag to a woman carrying her child'],
+  ]),
 };
 
-function photoList(key: 'event1Photos' | 'event2Photos'): ListField<'event1Photos' | 'event2Photos'> {
+type PhotoKey = `event${EventSlot}Photos`;
+
+function photoList(key: PhotoKey): ListField<PhotoKey> {
   return list(key, 'Photos', {
     itemNoun: 'photo',
     titleKey: 'photo',
     min: 1,
-    help: 'Shown as equal-sized tiles in this order; the first eight show straight away and the rest appear when a visitor taps "Show all". Visitors can open any photo full size.',
+    help: 'Shown in this order. The first photo is shown large, the first nine show straight away, and the rest appear when a visitor taps "Show all". Visitors can open any photo full size.',
     blank: { photo: { src: '', alt: '' } },
     fields: [image('photo', 'Photo')],
   });
 }
 
 const dateHelp =
-  'Year first, then month, then day, for example 2026-10-10 for 10 October 2026.';
+  'Year first, then month, then day, for example 2026-10-10 for 10 October 2026. Outreaches are shown newest first, by this date.';
+
+/** One editor section per outreach slot. Every slot has the same fields. */
+function eventGroup<N extends EventSlot>(n: N): FieldGroup<keyof GalleryContent & string> {
+  const placeholderDate = defaults[`event${n}Date`];
+  return {
+    id: `event${n}`,
+    label: `Outreach ${n}`,
+    description:
+      n === 1
+        ? 'The page shows outreaches newest first, by date, whatever slot they are in. To feature a new outreach, overwrite the oldest one. Leave the video empty if there is none.'
+        : undefined,
+    removable: true,
+    fields: [
+      text(`event${n}Title`, 'Outreach name'),
+      text(`event${n}Date`, 'Date', { placeholder: placeholderDate, help: dateHelp }),
+      text(`event${n}Place`, 'Where it was held'),
+      textarea(`event${n}Text`, 'What happened', { rows: 4 }),
+      video(`event${n}Video`, 'Video file (optional)'),
+      image(`event${n}Poster`, 'Still image shown before the video plays'),
+      text(`event${n}VideoCaption`, 'Caption on the video', { placeholder: 'e.g. Humble Vessel outreach · 1:00' }),
+      photoList(`event${n}Photos`),
+    ],
+  };
+}
 
 export const gallerySchema: PageSchema<GalleryContent> = {
   slug: 'gallery',
@@ -149,37 +259,6 @@ export const gallerySchema: PageSchema<GalleryContent> = {
         image('heroImage', 'Background photo'),
       ],
     },
-    {
-      id: 'event1',
-      label: 'First outreach (shown at the top)',
-      description:
-        'To feature a newer outreach, copy this one into the second slot first, then replace it here.',
-      removable: true,
-      fields: [
-        text('event1Title', 'Outreach name'),
-        text('event1Date', 'Date', { placeholder: '2026-10-10', help: dateHelp }),
-        text('event1Place', 'Where it was held'),
-        textarea('event1Text', 'What happened', { rows: 4 }),
-        video('event1Video', 'Video file'),
-        image('event1Poster', 'Still image shown before the video plays'),
-        text('event1VideoCaption', 'Caption on the video', { placeholder: 'e.g. Humble Vessel outreach · 1:00' }),
-        photoList('event1Photos'),
-      ],
-    },
-    {
-      id: 'event2',
-      label: 'Second outreach',
-      removable: true,
-      fields: [
-        text('event2Title', 'Outreach name'),
-        text('event2Date', 'Date', { placeholder: '2026-10-03', help: dateHelp }),
-        text('event2Place', 'Where it was held'),
-        textarea('event2Text', 'What happened', { rows: 4 }),
-        video('event2Video', 'Video file'),
-        image('event2Poster', 'Still image shown before the video plays'),
-        text('event2VideoCaption', 'Caption on the video', { placeholder: 'e.g. Ujumbe Wa Upendo outreach · 2:48' }),
-        photoList('event2Photos'),
-      ],
-    },
+    ...EVENT_SLOTS.map((n) => eventGroup(n)),
   ],
 };

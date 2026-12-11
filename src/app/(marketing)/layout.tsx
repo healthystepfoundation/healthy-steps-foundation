@@ -1,6 +1,7 @@
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import BackToTop from '@/components/layout/BackToTop';
+import MotionProvider from '@/components/ui/MotionProvider';
 import { getPrograms } from '@/lib/cms/collections';
 import { getPageContent } from '@/lib/cms/content';
 import { siteSchema } from '@/lib/cms/pages/site';
@@ -18,7 +19,7 @@ export default async function MarketingLayout({
   ]);
 
   return (
-    <>
+    <MotionProvider>
       {/* Keyboard users land here first and can jump past the whole nav */}
       <a
         href="#main-content"
@@ -34,6 +35,6 @@ export default async function MarketingLayout({
       {/* DonationPopup removed 2026-07-30 at the client's request. The component
           is still in src/components/donation/ if it is ever wanted back. */}
       <BackToTop />
-    </>
+    </MotionProvider>
   );
 }

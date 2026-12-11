@@ -78,6 +78,17 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Interaction curves (2026-12 motion pass, after emil-design-eng):
+     ease-out-ui for anything entering or responding to a press, ease-move for
+     things travelling across the screen, ease-drawer for sheets and drawers. */
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Tailwind's bare `transition` / `duration-*` utilities pick these up, so a
+     plain `transition` already decelerates the way the rest of the site does. */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 
   --animate-shimmer: shimmer 2.4s linear infinite;
   --animate-float-slow: float-slow 7s ease-in-out infinite;
@@ -116,6 +127,9 @@
   }
 
   body {
+    /* Pressed controls give their own feedback (a slight scale); the grey
+       mobile tap flash on top of that reads as a glitch. */
+    -webkit-tap-highlight-color: transparent;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);

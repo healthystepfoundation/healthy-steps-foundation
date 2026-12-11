@@ -31,7 +31,7 @@ export default function AmountSelector({ value, onChange }: AmountSelectorProps)
             type="button"
             onClick={() => handlePreset(amount)}
             className={cn(
-              'py-3 px-2 rounded-lg border-2 font-semibold text-sm transition-all duration-200',
+              'py-3 px-2 rounded-lg border-2 font-semibold text-sm transition duration-200 active:scale-[0.97]',
               !customMode && value === amount
                 ? 'border-forest-green-500 bg-forest-green-50 text-forest-green-700'
                 : 'border-warm-gray-200 text-warm-gray-700 hover:border-warm-gray-300',
@@ -44,7 +44,7 @@ export default function AmountSelector({ value, onChange }: AmountSelectorProps)
           type="button"
           onClick={() => { setCustomMode(true); }}
           className={cn(
-            'py-3 px-2 rounded-lg border-2 font-semibold text-sm transition-all duration-200 col-span-3 sm:col-span-1',
+            'py-3 px-2 rounded-lg border-2 font-semibold text-sm transition duration-200 active:scale-[0.97] col-span-3 sm:col-span-1',
             customMode
               ? 'border-forest-green-500 bg-forest-green-50 text-forest-green-700'
               : 'border-warm-gray-200 text-warm-gray-700 hover:border-warm-gray-300',

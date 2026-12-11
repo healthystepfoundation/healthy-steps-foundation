@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 export const fieldClasses =
   'w-full rounded-xl border border-warm-gray-200 bg-white px-4 py-3 text-warm-gray-900 ' +
   'shadow-[inset_0_1px_2px_rgba(26,25,23,0.04)] placeholder:text-warm-gray-400 ' +
-  'transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-warm-gray-300 ' +
+  'transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-warm-gray-300 ' +
   'focus:border-forest-green-500 focus:ring-4 focus:ring-forest-green-500/12 focus:outline-none';
 
 export const fieldErrorClasses =

@@ -68,9 +68,9 @@ export default function DonatePageClient({ copy }: DonatePageClientProps): React
                 type="button"
                 onClick={() => setMethod(id)}
                 className={cn(
-                  'relative flex items-start gap-4 p-4 rounded-xl border-2 text-left transition-all duration-200',
+                  'relative flex items-start gap-4 p-4 rounded-xl border-2 text-left transition duration-200 active:scale-[0.99]',
                   isActive
-                    ? 'border-forest-green-500 bg-forest-green-50 shadow-sm'
+                    ? 'border-forest-green-500 bg-forest-green-50 shadow-soft'
                     : 'border-warm-gray-200 hover:border-warm-gray-300 bg-white',
                 )}
               >

@@ -4,7 +4,7 @@ Running log of what has shipped, what is blocked, and what is next.
 `CLAUDE.md` is the project brief (architecture, design rules, conventions); this file is the
 timeline. When they disagree, trust this file for *status* and `CLAUDE.md` for *how things work*.
 
-**Last updated**: 2026-10-16
+**Last updated**: 2026-12-11
 **Phase**: 1 — feature complete, pre-launch
 **Deployed to**: Vercel, via the GitHub integration on `main` (moved off Netlify 2026-09-09)
 **Domain**: healthystepsfoundation.org — bought, pointed at Vercel, and verified in Resend
@@ -22,7 +22,7 @@ timeline. When they disagree, trust this file for *status* and `CLAUDE.md` for *
 | 5 | Final cross-device smoke test | User | ⚠️ Not started |
 | 6 | Update the saved "Watch Videos" heading in the editor | User / client | ⚠️ One manual edit: `/admin/content` → Homepage → Video → Heading → "Videos and Pictures". The saved override shadows the new code default |
 | 7 | Sync `CLAUDE.md` and `README.md` with the trimmed site | Developer | ⚠️ Both still describe the pre-September homepage, program pages, footer and Food Closet name, and neither mentions the new Gallery page (2026-10-15) |
-| 8 | Client sign-off on the Gallery page | Client | ⚠️ Live at /gallery. Confirm the two outreach summaries and that they want a "Gallery" item in the navbar |
+| 8 | Client sign-off on the Gallery page | Client | ⚠️ Confirm the **four** outreach summaries (the two November food distributions were added 2026-12-11, summaries written from the photos only) and that they want a "Gallery" item in the navbar |
 
 Everything else needed for launch is built.
 
@@ -54,6 +54,42 @@ Everything else needed for launch is built.
 ---
 
 ## Timeline
+
+### 2026-12-11 — November outreaches in the Gallery + UI/UX upgrade (phases A–D), not yet committed
+
+**Gallery content.** The client shared a Drive folder with two new outreaches (no video in either):
+**21 Nov 2026, Makerere Kikoni** and **14 Nov 2026, Ujumbe Wa Upendo** (a second visit), both food
+distributions. 88 photos → 30 curated (15 each), including all 14 the client named (9739, 9755,
+9761, 9776, 9798, 9808, 9842 / 2085, 2086, 9123, 9141, 9148, 9200, 9295). Resized to 2000px, EXIF/GPS
+stripped, in `public/images/events/2026-11-{21,14}-*/`. The Gallery schema grew from 2 to 4 slots
+(`EVENT_SLOTS`), and the page now **sorts slots by date, newest first**, so staff overwrite the oldest
+slot rather than shuffling content. Existing slot keys untouched, so saved edits are safe.
+⚠️ The two new summaries and captions were written from the photos only; the client should confirm.
+
+**UI/UX upgrade** (skills: `emil-design-eng`, `moses-build-standards`; project rules won on conflict).
+Wording untouched throughout.
+- **A, motion:** shared curves (`--ease-out-ui`, `--ease-move`, `--ease-drawer`) and Tailwind's default
+  transition set to the ease-out curve at 200ms; `transition-all` replaced; press feedback
+  (`active:scale-[0.97]`) on `Button` and donation choices; `MotionProvider` gives every framer
+  animation `reducedMotion="user"`; FadeUp retuned (20px rise).
+- **B, Gallery:** first photo as a 2×2 lead tile, 9 shown before "Show all"; two-column chapter header;
+  floating outreach switcher (`GalleryNav`); viewer rewritten: directional slide, flick to swipe,
+  thumbnails, neighbour preload, focus trap/return, a URL per photo (`#photo-<chapter>-<n>`), Back
+  closes it, Share / Copy link.
+- **C, header/drawer/footer:** named transitions, solid origin-aware dropdowns, `aria-current`;
+  drawer with iOS curve, cascading links, swipe-right to close, current section auto-opened, focus
+  trap, Donate + Call + Email at the thumb; footer blobs/gradient removed, 44px contact targets,
+  room for the back-to-top button on phones.
+- **D, pages:** hero trust line no longer wraps badly on phones; impact counters render the real
+  number in the HTML (was "0+" without JS) and only count up when scrolled to; Donate sidebar sticky
+  on laptops, skeleton instead of spinner; 20 generic `shadow-sm/md/lg/xl` mapped to the shadow tokens.
+
+Verified (emulation, production build): typecheck, lint (only the 4 pre-existing problems),
+`test:cms`, build; 11 pages × 360/390/1440 with no sideways scroll; viewer, drawer and counter
+behaviour driven with scripted CDP probes. **Not verified:** a real phone (touch swipe, share sheet,
+safe areas). `playwright-cli` is not installed; screenshots used Playwright's cached Chromium.
+Edge case: jumping to a `#photo-…` link from inside an already-open page then closing reloads the page
+(nothing on the site links that way; pasted links work).
 
 ### 2026-10-16 — "Dear Friends" letter on the News page (October back-to-school recap)
 

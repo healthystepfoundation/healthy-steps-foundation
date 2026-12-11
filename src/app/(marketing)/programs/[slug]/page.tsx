@@ -74,7 +74,7 @@ export default async function ProgramPage({ params }: Props): Promise<React.JSX.
       <section className="py-20 px-6 bg-warm-white">
         <div className="container mx-auto max-w-5xl">
           <FadeUp>
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl">
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-float">
               <Image
                 src={program.image}
                 alt={program.imageAlt}

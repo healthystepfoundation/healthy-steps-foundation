@@ -89,7 +89,7 @@ export default async function StoriesPage(): Promise<React.JSX.Element> {
               {programs.map(({ slug, name }) => (
                 <span
                   key={slug}
-                  className="px-4 py-2 bg-white rounded-full text-sm font-semibold text-forest-green-700 shadow-sm border border-forest-green-100"
+                  className="px-4 py-2 bg-white rounded-full text-sm font-semibold text-forest-green-700 shadow-soft border border-forest-green-100"
                 >
                   {name}
                 </span>

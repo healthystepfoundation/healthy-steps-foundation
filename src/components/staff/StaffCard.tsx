@@ -17,7 +17,7 @@ export default function StaffCard({ member }: StaffCardProps): React.JSX.Element
       .slice(0, 2) || '?';
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-warm-gray-200/70 shadow-soft transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-float hover:ring-forest-green-200">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-warm-gray-200/70 shadow-soft transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-float hover:ring-forest-green-200">
       {/* Portrait — name and title sit on the photo, editorial style */}
       <div className="relative aspect-square overflow-hidden bg-forest-green-50">
         {member.photo ? (

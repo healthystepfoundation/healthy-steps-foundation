@@ -97,7 +97,7 @@ export default function DonationPopup(): React.JSX.Element | null {
                   <button
                     key={amount}
                     onClick={() => handleQuickDonate(amount)}
-                    className="group flex w-full items-center justify-between rounded-2xl border border-forest-green-100 bg-forest-green-50 px-5 py-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-forest-green-300 hover:bg-white hover:shadow-lift"
+                    className="group flex w-full items-center justify-between rounded-2xl border border-forest-green-100 bg-forest-green-50 px-5 py-4 transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-forest-green-300 hover:bg-white hover:shadow-lift"
                   >
                     <div className="text-left">
                       <p className="font-serif text-xl font-bold text-forest-green-900">

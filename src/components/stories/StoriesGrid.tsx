@@ -56,7 +56,7 @@ export default function StoriesGrid({ testimonials }: StoriesGridProps): React.J
           return (
             <article
               key={t.id}
-              className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col p-7"
+              className="bg-white rounded-2xl shadow-soft hover:shadow-lift transition-shadow duration-300 flex flex-col p-7"
             >
               {/* Header */}
               <div className="flex items-center gap-4 mb-5">
@@ -123,7 +123,7 @@ export default function StoriesGrid({ testimonials }: StoriesGridProps): React.J
 
             {/* Modal card */}
             <motion.div
-              className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden"
+              className="relative bg-white rounded-2xl shadow-float w-full max-w-lg overflow-hidden"
               initial={{ opacity: 0, y: 40, scale: 0.95 }}
               animate={{
                 opacity: 1,

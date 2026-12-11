@@ -128,7 +128,7 @@ export default async function ProgramsPage(): Promise<React.JSX.Element> {
               <FadeUp key={program.slug} delay={i * 0.07}>
                 <Link
                   href={`/programs/${program.slug}`}
-                  className="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm border border-warm-gray-100 hover:shadow-md hover:border-forest-green-200 hover:-translate-y-0.5 transition-all duration-200 group"
+                  className="flex items-center gap-3 bg-white rounded-xl p-4 shadow-soft border border-warm-gray-100 hover:shadow-lift hover:border-forest-green-200 active:scale-[0.98] transition duration-200 group"
                 >
                   <div className="w-10 h-10 bg-forest-green-50 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-forest-green-100 transition-colors">
                     <ProgramIcon name={program.icon} size={20} className="text-forest-green-500" />

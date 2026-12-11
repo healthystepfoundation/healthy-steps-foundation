@@ -141,7 +141,7 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
                 variants={galleryItem}
                 onClick={(): void => setLightbox(photo)}
                 aria-label={`View photo full size: ${photo.alt}`}
-                className="group relative cursor-pointer overflow-hidden rounded-2xl ring-1 ring-white/10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-10 hover:shadow-float hover:ring-amber-300/50"
+                className="group relative cursor-pointer overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-10 hover:shadow-float hover:ring-amber-300/50"
               >
                 <Image
                   src={photo.src}

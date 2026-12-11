@@ -45,7 +45,7 @@ export default function Modal({ isOpen, onClose, children, title }: ModalProps):
 
           {/* Modal */}
           <motion.div
-            className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+            className="relative bg-white rounded-2xl shadow-float w-full max-w-lg max-h-[90vh] overflow-y-auto"
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0, transition: { type: 'spring', damping: 25, stiffness: 300 } }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}

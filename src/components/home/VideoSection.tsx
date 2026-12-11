@@ -6,6 +6,7 @@ import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { Play, X } from 'lucide-react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { sectionHidden } from '@/lib/cms/merge';
+import { cn } from '@/lib/utils';
 import type { HomeContent } from '@/lib/cms/pages/home';
 import type { MediaValue } from '@/lib/cms/types';
 
@@ -46,12 +47,21 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
   const showVideo = !sectionHidden(content, 'video');
   const showGallery = !sectionHidden(content, 'gallery');
 
-  return (
-    <section className="relative overflow-hidden bg-forest-green-900 py-24 px-6">
-      {/* Soft ambient glow */}
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl" />
+  const photos = content.galleryPhotos
+    .map((entry) => entry.photo as MediaValue | undefined)
+    .filter((photo): photo is MediaValue => Boolean(photo?.src));
+  // Cells used before the photos: the video takes a 2×2 block
+  const lead = showVideo ? 4 : 0;
+  const cellsLg = lead + photos.length;
+  const cellsSm = lead + photos.length;
+  // How many columns the last photo must span to finish its row (1 = none)
+  const fillLg = cellsLg % 4 === 0 ? 1 : 4 - (cellsLg % 4) + 1;
+  const fillSm = cellsSm % 2 === 0 ? 1 : 2;
+  const lgSpan: Record<number, string> = { 1: 'lg:col-span-1', 2: 'lg:col-span-2', 3: 'lg:col-span-3', 4: 'lg:col-span-4' };
 
-      <div className="container relative z-10 mx-auto max-w-6xl">
+  return (
+    <section className="bg-forest-green-900 px-6 py-24 sm:py-32 lg:py-36">
+      <div className="container mx-auto max-w-7xl">
         {/* The former eyebrow is the heading here; the old heading sits under
             it in the same serif, regular weight, a step smaller. */}
         <SectionHeading
@@ -65,8 +75,7 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
             </>
           }
           tone="dark"
-          align="center"
-          className="mb-12 max-w-2xl"
+          className="mb-14 max-w-3xl"
         />
 
         {/* One mosaic: the video is the large tile, photos fill in around it */}
@@ -75,13 +84,13 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[190px] lg:grid-cols-4"
+          className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[210px] sm:gap-4 lg:auto-rows-[230px] lg:grid-cols-4"
         >
-          {/* Video tile — same size as the photo tiles */}
+          {/* Video tile — the large lead tile of the mosaic */}
           {showVideo && (
           <motion.div
             variants={galleryItem}
-            className="group relative overflow-hidden rounded-2xl shadow-float ring-1 ring-white/10"
+            className="group relative col-span-2 row-span-2 overflow-hidden rounded-3xl shadow-float ring-1 ring-white/10"
           >
           <video
             ref={videoRef}
@@ -107,22 +116,17 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
                 alt={content.videoPoster.alt}
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/70 via-forest-green-900/10 to-transparent transition-colors group-hover:from-forest-green-900/60" />
-              <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-amber-500 text-forest-green-900 shadow-glow-amber transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 sm:h-14 sm:w-14">
-                {/* Pulsing halo draws the eye to the only interactive element here */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 animate-ping rounded-full bg-amber-400/40"
-                />
-                <Play size={22} className="relative ml-0.5 fill-current" />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/75 via-forest-green-900/10 to-transparent" />
+              <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-forest-green-900 transition-[background-color,scale] duration-150 group-hover:bg-amber-300 group-active:scale-[0.96] sm:h-20 sm:w-20">
+                <Play size={28} className="relative ml-1 fill-current" />
               </span>
-              <span className="absolute bottom-3 left-3 z-10 text-left">
-                <span className="block font-serif text-sm leading-snug font-bold text-white">
+              <span className="absolute bottom-5 left-5 z-10 text-left sm:bottom-6 sm:left-6">
+                <span className="block font-serif text-lg leading-snug font-bold text-white sm:text-2xl">
                   {content.videoCaptionTitle}
                 </span>
-                <span className="block text-xs text-white/70">{content.videoCaptionMeta}</span>
+                <span className="mt-1 block text-sm text-white/75">{content.videoCaptionMeta}</span>
               </span>
             </button>
           )}
@@ -130,9 +134,10 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
           )}
 
           {/* Photo tiles — all the same size; tap one to see it full size */}
-          {showGallery && content.galleryPhotos.map((entry, i) => {
-            const photo = entry.photo as MediaValue | undefined;
-            if (!photo?.src) return null;
+          {showGallery && photos.map((photo, i) => {
+            // Rows always end flush: the last photo stretches over any empty cells
+            const last = i === photos.length - 1;
+            const fill = cn(last && fillSm === 2 && 'col-span-2', last && lgSpan[fillLg]);
 
             return (
               <motion.button
@@ -141,7 +146,10 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
                 variants={galleryItem}
                 onClick={(): void => setLightbox(photo)}
                 aria-label={`View photo full size: ${photo.alt}`}
-                className="group relative cursor-pointer overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-10 hover:shadow-float hover:ring-amber-300/50"
+                className={cn(
+                  'group relative cursor-pointer overflow-hidden rounded-2xl ring-1 ring-white/10 transition-[box-shadow,scale] duration-300 hover:shadow-float hover:ring-amber-300/50 active:scale-[0.98]',
+                  fill,
+                )}
               >
                 <Image
                   src={photo.src}
@@ -150,7 +158,6 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
                   sizes="(max-width: 1024px) 50vw, 25vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/45 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </motion.button>
             );
           })}

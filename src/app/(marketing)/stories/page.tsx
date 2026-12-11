@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { Heart } from 'lucide-react';
 import FadeUp from '@/components/ui/FadeUp';
+import PageHero from '@/components/ui/PageHero';
+import QuoteFeature from '@/components/ui/QuoteFeature';
+import SectionHeading from '@/components/ui/SectionHeading';
 import StoriesGrid from '@/components/stories/StoriesGrid';
 import { getPrograms, getTestimonials } from '@/lib/cms/collections';
 import { getPageContent } from '@/lib/cms/content';
@@ -20,86 +22,84 @@ export default async function StoriesPage(): Promise<React.JSX.Element> {
     getPrograms(),
   ]);
 
+  // The first testimonial is the featured letter; the rest fill the grid.
+  const [featured, ...rest] = testimonials;
+
   return (
     <>
-      {/* Hero */}
-      <section className="bg-forest-green-900 text-white py-24 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-forest-green-700/30 rounded-full -translate-y-1/2 translate-x-1/3" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/10 rounded-full translate-y-1/2 -translate-x-1/3" />
-        </div>
-        <div className="container mx-auto max-w-4xl relative z-10">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-serif leading-tight mb-3">
-            {content.heroEyebrow}
-          </h1>
-          <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-white/90 mb-6">
-            {content.heroTitle}
-          </p>
-          <p className="text-forest-green-100 text-lg sm:text-xl leading-relaxed max-w-2xl">
-            {content.heroLead}
-          </p>
-        </div>
-      </section>
+      {/* Hero — typographic (no photo for this page) */}
+      <PageHero title={content.heroEyebrow} subtitle={content.heroTitle} lead={content.heroLead} />
+
+      {/* Featured story at display scale */}
+      {featured && (
+        <QuoteFeature
+          quote={featured.quote}
+          name={featured.name}
+          location={featured.location}
+          tag={featured.program}
+          tone="light"
+        />
+      )}
 
       {/* Stories grid */}
-      <section className="py-20 px-6 bg-warm-white">
-        <div className="container mx-auto max-w-6xl">
-          <FadeUp className="mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-warm-gray-900 mb-3">
-              {content.gridEyebrow}
-            </h2>
-            <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-warm-gray-700">
-              {content.gridTitle}
+      <section className="bg-white py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <SectionHeading
+            className="mb-14 sm:mb-16"
+            title={content.gridEyebrow}
+            lead={
+              <span className="block font-serif text-xl leading-snug font-normal text-warm-gray-700 sm:text-2xl">
+                {content.gridTitle}
+              </span>
+            }
+          />
+
+          {rest.length > 0 && <StoriesGrid testimonials={rest} />}
+
+          {/* More stories note — a quiet closing line, not a tinted box */}
+          <FadeUp delay={0.12} className="mt-16 max-w-[68ch] border-t border-warm-gray-200 pt-8">
+            <h3 className="font-serif text-xl font-bold text-warm-gray-900">{content.moreTitle}</h3>
+            <p className="mt-2 text-[1.0625rem] leading-[1.75] text-warm-gray-600 sm:text-lg">
+              {content.moreText}
             </p>
-          </FadeUp>
-
-          <StoriesGrid testimonials={testimonials} />
-
-          {/* More stories note */}
-          <FadeUp delay={0.2} className="mt-14">
-            <div className="bg-forest-green-50 rounded-2xl p-8 sm:p-10 text-center max-w-2xl mx-auto">
-              <div className="w-12 h-12 bg-forest-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Heart size={22} className="text-forest-green-500" />
-              </div>
-              <h3 className="font-bold font-serif text-warm-gray-900 text-xl mb-3">
-                {content.moreTitle}
-              </h3>
-              <p className="text-warm-gray-600 text-sm leading-relaxed">{content.moreText}</p>
-            </div>
           </FadeUp>
         </div>
       </section>
 
       {/* Programs that create stories */}
       {!sectionHidden(content, 'programs') && (
-      <section className="py-20 px-6 bg-forest-green-50">
-        <div className="container mx-auto max-w-4xl">
-          <FadeUp className="text-center mb-10">
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-warm-gray-900 mb-3">
-              {content.programsEyebrow}
-            </h2>
-            <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-warm-gray-700 mb-4">
-              {content.programsTitle}
-            </p>
-            <p className="text-warm-gray-500 text-lg max-w-xl mx-auto">{content.programsLead}</p>
-          </FadeUp>
-
-          <FadeUp delay={0.1}>
-            <div className="flex flex-wrap justify-center gap-3">
-              {programs.map(({ slug, name }) => (
-                <span
-                  key={slug}
-                  className="px-4 py-2 bg-white rounded-full text-sm font-semibold text-forest-green-700 shadow-soft border border-forest-green-100"
-                >
-                  {name}
-                </span>
-              ))}
+      <section className="bg-forest-green-50 py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                title={content.programsEyebrow}
+                lead={
+                  <span className="block font-serif text-xl leading-snug font-normal text-warm-gray-700 sm:text-2xl">
+                    {content.programsTitle}
+                  </span>
+                }
+              />
+              <FadeUp delay={0.08}>
+                <p className="mt-6 max-w-[68ch] text-[1.0625rem] leading-[1.75] text-warm-gray-700 sm:text-lg">
+                  {content.programsLead}
+                </p>
+              </FadeUp>
             </div>
-          </FadeUp>
+
+            <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:self-end">
+              {programs.map(({ slug, name }, i) => (
+                <li key={slug} className="border-t border-forest-green-200">
+                  <FadeUp delay={i * 0.06} className="py-5 font-serif text-xl font-bold text-forest-green-800 sm:text-2xl">
+                    {name}
+                  </FadeUp>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
       )}
-
     </>
   );
 }

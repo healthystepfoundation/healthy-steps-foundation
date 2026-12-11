@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { Suspense } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import DonatePageClient from './DonatePageClient';
+import PageHero from '@/components/ui/PageHero';
+import SectionHeading from '@/components/ui/SectionHeading';
 import { ORG } from '@/lib/constants';
 import { ContentIcon } from '@/lib/icons';
 import { getPageContent } from '@/lib/cms/content';
@@ -38,33 +39,13 @@ export default async function DonatePage(): Promise<React.JSX.Element> {
 
   return (
     <>
-      {/* Hero — real field photo, full-bleed overlay */}
-      <section className="relative min-h-[70vh] flex items-center overflow-hidden">
-        <Image
-          src={content.heroImage.src}
-          alt={content.heroImage.alt}
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-green-900/95 via-forest-green-900/70 to-forest-green-900/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/55 via-transparent to-transparent" />
-        <div className="relative z-10 container mx-auto px-6 py-28 max-w-5xl">
-          <div className="max-w-2xl">
-            <div className="w-10 h-0.5 bg-amber-400 mb-4" />
-            <h1 className="mb-3 font-serif text-4xl leading-tight font-bold text-white sm:text-5xl lg:text-6xl">
-              {content.heroEyebrow}
-            </h1>
-            <p className="mb-8 font-serif text-xl sm:text-2xl leading-snug font-normal text-white/90">
-              {content.heroHeadline}
-            </p>
-            <p className="text-forest-green-100 text-xl leading-relaxed max-w-xl">
-              {content.heroLead}
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Hero — real field photo, words bottom-left */}
+      <PageHero
+        title={content.heroEyebrow}
+        subtitle={content.heroHeadline}
+        lead={content.heroLead}
+        image={{ src: content.heroImage.src, alt: content.heroImage.alt }}
+      />
 
       {/* Main content — form + sidebar */}
       <section className="bg-warm-white px-4 py-12 sm:px-6 sm:py-16">
@@ -73,11 +54,12 @@ export default async function DonatePage(): Promise<React.JSX.Element> {
 
             {/* Donation Form — takes 2/3 width, or all of it without the sidebar */}
             <div className={cn('bg-white rounded-2xl shadow-soft p-5 sm:p-8', showSidebar ? 'lg:col-span-2' : 'lg:col-span-3')}>
-              <div className="w-10 h-0.5 bg-amber-500 mb-4" />
-              <h2 className="text-2xl font-bold font-serif text-warm-gray-900 mb-2">
-                {content.formTitle}
-              </h2>
-              <p className="text-warm-gray-500 text-sm mb-8">{content.formLead}</p>
+              <SectionHeading
+                size="md"
+                className="mb-10"
+                title={content.formTitle}
+                lead={content.formLead}
+              />
               <Suspense fallback={
                 // Placeholder blocks in the shape of the form, rather than a spinner
                 <div className="animate-pulse space-y-4" aria-busy="true" aria-label="Loading the donation form">

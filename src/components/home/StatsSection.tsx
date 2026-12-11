@@ -80,79 +80,83 @@ function str(value: unknown): string {
 }
 
 export default function StatsSection({ content }: { content: HomeContent }): React.JSX.Element {
+  const count = content.stats.length;
+  // The row adapts to however many numbers staff enter (1–4), so it is never ragged
+  const cols =
+    count >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : count === 3 ? 'sm:grid-cols-3' : count === 2 ? 'sm:grid-cols-2' : '';
+
   return (
-    <section className="relative overflow-hidden bg-white px-6 py-24 sm:py-28">
-      <div className="relative z-10 container mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          {/* Stats side */}
-          <div>
+    <section className="bg-warm-white px-6 py-24 sm:py-32 lg:py-36">
+      <div className="container mx-auto max-w-7xl">
+        {/* Heading beside a wide photo */}
+        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
             {/* "Our Impact" is the heading here; the former heading text sits
                 under it, same serif face but lighter and a step smaller. */}
             <SectionHeading
               title={content.statsEyebrow}
               lead={
-                <span className="block whitespace-pre-line font-serif text-xl leading-snug font-normal text-warm-gray-700 sm:text-2xl">
+                <span className="block whitespace-pre-line font-serif text-xl leading-snug font-normal text-warm-gray-700 sm:text-2xl lg:text-[1.75rem]">
                   {content.statsTitle}
                 </span>
               }
-              className="mb-10"
             />
-
-            {/* Open grid, no card chrome — the numbers carry the section */}
-            <div className="grid grid-cols-2 gap-x-10 gap-y-12">
-              {content.stats.map((stat, i) => {
-                const value = str(stat.value);
-                const suffix = str(stat.suffix);
-                const label = str(stat.label);
-                // Plain digits count up; anything else (e.g. "Weekly") is shown as written.
-                const numeric = Number(value.replace(/,/g, ''));
-                const countsUp = value.trim() !== '' && Number.isFinite(numeric);
-
-                return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-60px' }}
-                    transition={{ duration: 0.6, delay: i * 0.07, ease: [0.23, 1, 0.32, 1] }}
-                  >
-                    <div className="mb-2 font-serif text-5xl font-black text-forest-green-600 tabular-nums sm:text-6xl">
-                      {countsUp ? (
-                        <AnimatedCounter end={numeric} suffix={suffix} />
-                      ) : (
-                        <span>
-                          {value}
-                          {suffix}
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-sm leading-snug font-medium text-warm-gray-500">{label}</div>
-                  </motion.div>
-                );
-              })}
-            </div>
           </div>
 
-          {/* Photo side */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.23, 1, 0.32, 1] }}
-            className="relative"
+            className="lg:col-span-7"
           >
-            <div className="grain-overlay relative aspect-[4/3] overflow-hidden rounded-3xl shadow-float">
+            <div className="grain-overlay relative aspect-[4/3] overflow-hidden rounded-3xl shadow-float sm:aspect-[16/10]">
               <Image
                 src={content.statsImage.src}
                 alt={content.statsImage.alt}
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/55 via-transparent to-transparent" />
             </div>
-
           </motion.div>
+        </div>
+
+        {/* The numbers: one row, large serif figures over a hairline */}
+        <div className={`mt-16 grid grid-cols-2 gap-x-8 gap-y-12 sm:mt-20 ${cols}`}>
+          {content.stats.map((stat, i) => {
+            const value = str(stat.value);
+            const suffix = str(stat.suffix);
+            const label = str(stat.label);
+            // Plain digits count up; anything else (e.g. "Weekly") is shown as written.
+            const numeric = Number(value.replace(/,/g, ''));
+            const countsUp = value.trim() !== '' && Number.isFinite(numeric);
+
+            return (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: i * 0.07, ease: [0.23, 1, 0.32, 1] }}
+                className="border-t-2 border-forest-green-600/80 pt-6"
+              >
+                <div className="font-serif text-5xl leading-none font-black text-forest-green-600 tabular-nums sm:text-6xl lg:text-7xl">
+                  {countsUp ? (
+                    <AnimatedCounter end={numeric} suffix={suffix} />
+                  ) : (
+                    <span>
+                      {value}
+                      {suffix}
+                    </span>
+                  )}
+                </div>
+                <div className="mt-4 text-sm font-semibold tracking-wide text-warm-gray-700 uppercase sm:text-[0.9375rem]">
+                  {label}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

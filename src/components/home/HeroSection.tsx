@@ -34,7 +34,7 @@ export default function HeroSection({ content }: { content: HomeContent }): Reac
   return (
     <section
       ref={ref}
-      className="grain-overlay relative flex min-h-[92vh] items-center overflow-hidden bg-forest-green-900"
+      className="grain-overlay relative flex min-h-[92svh] items-center overflow-hidden bg-forest-green-900 lg:min-h-[96vh] lg:items-end"
     >
       {/* Full-bleed background photo */}
       {/* Taller than the section so the parallax drift never exposes a bare edge */}
@@ -57,16 +57,17 @@ export default function HeroSection({ content }: { content: HomeContent }): Reac
       {/* Content */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 container mx-auto px-6 py-28 sm:py-32"
+        className="relative z-10 container mx-auto px-6 py-28 sm:py-32 lg:pb-28"
       >
-        <div className="max-w-xl lg:max-w-2xl">
+        <div className="max-w-xl lg:max-w-4xl">
+          <div className="mb-6 h-0.5 w-12 bg-amber-400" />
           {/* Headline */}
           <motion.h1
             custom={0}
             variants={rise}
             initial="hidden"
             animate="visible"
-            className="mb-6 font-serif text-4xl leading-[1.12] font-bold tracking-tight text-white sm:mb-8 sm:text-5xl lg:text-6xl"
+            className="mb-6 font-serif text-[2.6rem] leading-[1.04] font-black tracking-tight text-white sm:mb-8 sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
           >
             {content.heroHeadline}
           </motion.h1>

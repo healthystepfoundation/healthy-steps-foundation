@@ -4,6 +4,7 @@ import Image from 'next/image';
 import ProgramHero from '@/components/programs/ProgramHero';
 import { ButtonLink } from '@/components/ui/Button';
 import FadeUp from '@/components/ui/FadeUp';
+import SectionHeading from '@/components/ui/SectionHeading';
 import { PROGRAMS } from '@/lib/constants';
 import { ProgramIcon } from '@/lib/icons';
 import { getProgram, getPrograms } from '@/lib/cms/collections';
@@ -36,83 +37,83 @@ export default async function ProgramPage({ params }: Props): Promise<React.JSX.
     <>
       <ProgramHero program={program} />
 
-      {/* About */}
-      <section className="py-20 px-6 bg-warm-white">
-        <div className="container mx-auto max-w-4xl">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-            {/* Main description */}
-            <FadeUp className="lg:col-span-2">
-              <div className="w-10 h-0.5 bg-amber-500 mb-4" />
-              <h2 className="text-3xl sm:text-4xl font-bold font-serif text-warm-gray-900 mb-3">
-                About This Program
-              </h2>
-              <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-warm-gray-700 mb-6">
-                {program.name}
-              </p>
-              <div className="space-y-4 text-warm-gray-600 leading-relaxed text-lg">
-                {program.description.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-            </FadeUp>
-
-            {/* Who We Serve sidebar */}
-            <FadeUp delay={0.15}>
-              <div className="bg-forest-green-50 rounded-2xl p-6 border border-forest-green-100">
-                <div className="w-10 h-10 bg-forest-green-500 rounded-xl flex items-center justify-center mb-4">
-                  <ProgramIcon name={program.icon} size={20} className="text-white" />
+      {/* About — editorial split: words left, photo right */}
+      <section className="bg-warm-white py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <SectionHeading
+                title="About This Program"
+                lead={
+                  <span className="block font-serif text-xl leading-snug font-normal text-warm-gray-700 sm:text-2xl">
+                    {program.name}
+                  </span>
+                }
+              />
+              <FadeUp delay={0.06}>
+                <div className="mt-10 max-w-[68ch] space-y-5 text-[1.0625rem] leading-[1.75] text-warm-gray-700 sm:text-lg">
+                  {program.description.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
                 </div>
-                <h3 className="font-bold text-forest-green-900 mb-3">Who We Serve</h3>
-                <p className="text-warm-gray-600 text-sm leading-relaxed">{program.whoWeServe}</p>
+              </FadeUp>
+
+              {/* Who We Serve */}
+              <FadeUp delay={0.12}>
+                <div className="mt-14 max-w-[68ch] border-t border-warm-gray-300 pt-6">
+                  <h3 className="flex items-center gap-3 font-serif text-xl font-bold text-warm-gray-900 sm:text-2xl">
+                    <ProgramIcon
+                      name={program.icon}
+                      size={22}
+                      aria-hidden="true"
+                      className="shrink-0 text-forest-green-600"
+                    />
+                    Who We Serve
+                  </h3>
+                  <p className="mt-4 text-[1.0625rem] leading-[1.75] text-warm-gray-700 sm:text-lg">
+                    {program.whoWeServe}
+                  </p>
+                </div>
+              </FadeUp>
+            </div>
+
+            {/* Program photo */}
+            <FadeUp delay={0.1} className="lg:col-span-6">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-forest-green-100 shadow-float lg:sticky lg:top-28">
+                <Image
+                  src={program.image}
+                  alt={program.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
             </FadeUp>
           </div>
         </div>
       </section>
 
-      {/* Program photo */}
-      <section className="py-20 px-6 bg-warm-white">
-        <div className="container mx-auto max-w-5xl">
-          <FadeUp>
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-float">
-              <Image
-                src={program.image}
-                alt={program.imageAlt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1024px"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/30 to-transparent" />
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
       {/* Donate CTA */}
       {!program.donateStripHidden && (
-      <section className="py-16 px-6 bg-forest-green-900 text-white">
-        <div className="container mx-auto max-w-4xl">
-          <FadeUp>
-            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-serif mb-3">
-                  Support {program.name}
-                </h2>
-                <p className="text-forest-green-200 leading-relaxed max-w-lg">
-                  {program.donateBlurb}
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-                <ButtonLink
-                  href={`/donate?fund=${program.fund}`}
-                  size="lg"
-                  className="w-full whitespace-nowrap sm:w-auto"
-                >
-                  Donate to This Program
-                </ButtonLink>
-              </div>
-            </div>
-          </FadeUp>
+      <section className="bg-forest-green-900 py-24 text-white sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <SectionHeading
+              className="lg:col-span-8"
+              tone="dark"
+              title={`Support ${program.name}`}
+              lead={program.donateBlurb}
+            />
+            <FadeUp delay={0.08} className="lg:col-span-4 lg:flex lg:justify-end">
+              <ButtonLink
+                href={`/donate?fund=${program.fund}`}
+                size="lg"
+                className="w-full whitespace-nowrap sm:w-auto"
+              >
+                Donate to This Program
+              </ButtonLink>
+            </FadeUp>
+          </div>
         </div>
       </section>
       )}

@@ -163,6 +163,17 @@ export const FUND_LABELS: Record<string, string> = {
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────
 export const TESTIMONIALS: Testimonial[] = [
+  // Received 2026-12-11, placed verbatim (paragraph breaks kept as sent). The
+  // letter names no place, so location is left empty rather than guessed. Shown
+  // first as the newest, and featured large on the Stories page.
+  {
+    id: 't3',
+    name: 'Stephen Ceaser and the family',
+    location: '',
+    quote:
+      "I honestly don't know where to begin, because sometimes the heart carries more gratitude than words can ever express. On behalf of my family, I want to sincerely thank you for remembering us and extending such kindness by providing food for our family. After losing my job, I didn’t know where food would come from. What you have done may appear simple in your eyes, but to us, it carries a meaning far greater than you may ever imagine.\n\nYou have not only provided food. You have given us the reasons to smile, restored hope and reminded us that we are surrounded by people whose heart are filled with compassion and love. There are moments in life when someone's kindness becomes a testimony that one will never forget. This is one of those moments for my family.\n\nI pray to Jehovah God, who sees what human eyes may not see, remembers every member of this for the love you have shown us, may He open doors for you, bless your household, strengthen you when you are weak, provide for in ways beyond your expectation. May the kindness you have planted in our lives returns to you and your families in countless blessings. I may never find words powerful enough to repay or fully describe my appreciation but please know that my family and I are deeply touched.\nYou have done more than you know and we shall never take your kindness for granted.\n\nMay God bless you abundantly. With deepest gratitude, Stephen Ceaser and the family.",
+    program: 'Food Pantry',
+  },
   {
     id: 't1',
     name: 'Charles Kasibante',

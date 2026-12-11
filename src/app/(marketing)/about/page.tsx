@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { CheckCircle, Eye, Target } from 'lucide-react';
 import FadeUp from '@/components/ui/FadeUp';
+import SectionHeading from '@/components/ui/SectionHeading';
 import { ContentIcon } from '@/lib/icons';
 import { getPageContent } from '@/lib/cms/content';
 import { sectionHidden } from '@/lib/cms/merge';
@@ -12,31 +13,57 @@ export const metadata: Metadata = {
   description: 'Learn about Healthy Steps Foundation: our story, mission, vision, and values.',
 };
 
+const BODY = 'text-[1.0625rem] sm:text-lg leading-[1.75] text-warm-gray-700';
+
+function SerifLead({
+  children,
+  dark = false,
+}: {
+  children: React.ReactNode;
+  dark?: boolean;
+}): React.JSX.Element {
+  return (
+    <span
+      className={`block font-serif text-xl leading-snug font-normal sm:text-2xl ${
+        dark ? 'text-white/90' : 'text-warm-gray-700'
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
 export default async function AboutPage(): Promise<React.JSX.Element> {
   const content = await getPageContent(aboutSchema);
 
   return (
     <>
-      {/* Hero — split screen */}
-      <section className="overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[80vh]">
+      {/* Hero — split screen, words anchored low */}
+      <section className="overflow-hidden bg-forest-green-900">
+        <div className="grid min-h-[82vh] grid-cols-1 lg:grid-cols-2">
           {/* Left — text panel */}
-          <div className="bg-forest-green-900 text-white px-8 py-24 lg:px-16 flex items-center">
-            <div className="max-w-lg">
-              <div className="w-10 h-0.5 bg-amber-400 mb-6" />
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-serif leading-[1.05] mb-3">
-                {content.heroEyebrow}
-              </h1>
-              <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-white/90 mb-6">
-                {content.heroTitle}
-              </p>
-              <p className="text-forest-green-100 text-lg sm:text-xl leading-relaxed">
-                {content.heroLead}
-              </p>
+          <div className="flex items-end bg-forest-green-900 px-6 pt-36 pb-16 text-white sm:px-10 sm:pb-20 lg:px-16 lg:pb-24 xl:px-20">
+            <div className="max-w-xl">
+              <FadeUp>
+                <div className="mb-6 h-0.5 w-12 bg-amber-400" />
+                <h1 className="font-serif text-[2.75rem] leading-[1.02] font-black tracking-tight text-balance sm:text-6xl lg:text-7xl">
+                  {content.heroEyebrow}
+                </h1>
+              </FadeUp>
+              <FadeUp delay={0.08}>
+                <p className="mt-5 font-serif text-xl leading-snug font-normal text-white/90 sm:text-2xl lg:text-[1.75rem]">
+                  {content.heroTitle}
+                </p>
+              </FadeUp>
+              <FadeUp delay={0.16}>
+                <p className="mt-6 max-w-[60ch] text-[1.0625rem] leading-relaxed text-forest-green-50/90 sm:text-xl">
+                  {content.heroLead}
+                </p>
+              </FadeUp>
             </div>
           </div>
           {/* Right — real community photo */}
-          <div className="relative min-h-[55vh] lg:min-h-0">
+          <div className="grain-overlay relative min-h-[60vh] lg:min-h-0">
             <Image
               src={content.heroImage.src}
               alt={content.heroImage.alt}
@@ -49,28 +76,27 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
         </div>
       </section>
 
-      {/* Our Story */}
+      {/* Our Story — editorial split, large portrait photo */}
       {!sectionHidden(content, 'story') && (
-      <section className="py-20 px-6 bg-warm-white">
-        <div className="container mx-auto max-w-4xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <FadeUp>
-              <div className="w-10 h-0.5 bg-amber-500 mb-4" />
-              <h2 className="text-3xl sm:text-4xl font-bold font-serif text-warm-gray-900 mb-3">
-                {content.storyEyebrow}
-              </h2>
-              <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-warm-gray-700 mb-6">
-                {content.storyTitle}
-              </p>
-              <div className="space-y-4 text-warm-gray-600 leading-relaxed">
-                {content.storyParagraphs.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-            </FadeUp>
+      <section className="bg-warm-white py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <SectionHeading
+                title={content.storyEyebrow}
+                lead={<SerifLead>{content.storyTitle}</SerifLead>}
+              />
+              <FadeUp delay={0.06}>
+                <div className={`mt-10 max-w-[68ch] space-y-6 ${BODY}`}>
+                  {content.storyParagraphs.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
+                </div>
+              </FadeUp>
+            </div>
 
-            <FadeUp delay={0.15}>
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-float">
+            <FadeUp delay={0.12} className="lg:col-span-6">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-float">
                 <Image
                   src={content.storyImage.src}
                   alt={content.storyImage.alt}
@@ -85,51 +111,51 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
       </section>
       )}
 
-      {/* Vision & Mission */}
+      {/* Vision & Mission — two typographic columns, then a full-width photo band */}
       {!sectionHidden(content, 'purpose') && (
-      <section className="py-20 px-6 bg-forest-green-50">
-        <div className="container mx-auto max-w-4xl">
-          <FadeUp className="mb-10">
-            <div className="w-10 h-0.5 bg-amber-500 mb-4" />
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-warm-gray-900">
-              {content.purposeEyebrow}
-            </h2>
-          </FadeUp>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section className="bg-white py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <SectionHeading className="mb-14 sm:mb-20" title={content.purposeEyebrow} />
+
+          <div className="grid grid-cols-1 gap-14 md:grid-cols-2 lg:gap-20">
             <FadeUp>
-              <div className="bg-white rounded-2xl p-10 shadow-soft border-t-4 border-forest-green-500 h-full">
-                <div className="w-12 h-12 bg-forest-green-50 rounded-xl flex items-center justify-center mb-6">
-                  <Eye size={24} className="text-forest-green-500" />
+              <div className="border-t border-warm-gray-300 pt-8">
+                <div className="mb-5 flex items-center gap-3">
+                  <Eye size={22} className="shrink-0 text-forest-green-600" aria-hidden="true" />
+                  <h3 className="font-serif text-2xl font-bold text-warm-gray-900 sm:text-3xl">
+                    {content.visionTitle}
+                  </h3>
                 </div>
-                <h2 className="text-2xl font-bold font-serif text-warm-gray-900 mb-4">
-                  {content.visionTitle}
-                </h2>
-                <p className="text-warm-gray-600 leading-relaxed text-lg">{content.visionText}</p>
+                <p className="max-w-[60ch] font-serif text-xl leading-[1.6] text-warm-gray-800 sm:text-[1.375rem]">
+                  {content.visionText}
+                </p>
               </div>
             </FadeUp>
 
-            <FadeUp delay={0.15}>
-              <div className="bg-white rounded-2xl p-10 shadow-soft border-t-4 border-amber-500 h-full">
-                <div className="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mb-6">
-                  <Target size={24} className="text-amber-500" />
+            <FadeUp delay={0.06}>
+              <div className="border-t border-warm-gray-300 pt-8">
+                <div className="mb-5 flex items-center gap-3">
+                  <Target size={22} className="shrink-0 text-amber-600" aria-hidden="true" />
+                  <h3 className="font-serif text-2xl font-bold text-warm-gray-900 sm:text-3xl">
+                    {content.missionTitle}
+                  </h3>
                 </div>
-                <h2 className="text-2xl font-bold font-serif text-warm-gray-900 mb-4">
-                  {content.missionTitle}
-                </h2>
-                <p className="text-warm-gray-600 leading-relaxed text-lg">{content.missionText}</p>
+                <p className="max-w-[60ch] font-serif text-xl leading-[1.6] text-warm-gray-800 sm:text-[1.375rem]">
+                  {content.missionText}
+                </p>
               </div>
             </FadeUp>
           </div>
 
           {/* Photo carried over from the removed Where We Work section */}
-          <FadeUp delay={0.2}>
-            <div className="relative aspect-[4/3] sm:aspect-[16/9] rounded-2xl overflow-hidden shadow-float mt-8">
+          <FadeUp delay={0.12}>
+            <div className="relative mt-16 aspect-[4/3] overflow-hidden rounded-3xl shadow-float sm:mt-24 sm:aspect-[16/9] lg:aspect-[21/9]">
               <Image
                 src={content.purposeImage.src}
                 alt={content.purposeImage.alt}
                 fill
                 className="object-cover object-top"
-                sizes="(max-width: 1024px) 100vw, 896px"
+                sizes="(max-width: 1280px) 100vw, 1232px"
               />
             </div>
           </FadeUp>
@@ -139,34 +165,39 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
 
       {/* Who We Serve */}
       {!sectionHidden(content, 'who') && (
-      <section className="py-20 px-6 bg-warm-white">
-        <div className="container mx-auto max-w-4xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <FadeUp>
-              <div className="w-10 h-0.5 bg-amber-500 mb-4" />
-              <h2 className="text-3xl sm:text-4xl font-bold font-serif text-warm-gray-900 mb-3">
-                {content.whoEyebrow}
-              </h2>
-              <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-warm-gray-700 mb-6">
-                {content.whoTitle}
-              </p>
-              <div className="space-y-4 text-warm-gray-600 leading-relaxed">
-                {content.whoParagraphs.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-            </FadeUp>
+      <section className="bg-forest-green-50 py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <SectionHeading
+                title={content.whoEyebrow}
+                lead={<SerifLead>{content.whoTitle}</SerifLead>}
+              />
+              <FadeUp delay={0.06}>
+                <div className={`mt-10 max-w-[68ch] space-y-6 ${BODY}`}>
+                  {content.whoParagraphs.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
+                </div>
+              </FadeUp>
+            </div>
 
-            <FadeUp delay={0.12}>
-              <div className="bg-white rounded-2xl p-8 shadow-soft">
-                <h3 className="font-bold text-warm-gray-900 text-lg mb-6">
+            <FadeUp delay={0.12} className="lg:col-span-5 lg:col-start-8">
+              <div className="rounded-3xl bg-white p-8 shadow-soft sm:p-10">
+                <h3 className="font-serif text-2xl font-bold text-warm-gray-900">
                   {content.eligibilityHeading}
                 </h3>
-                <ul className="space-y-3">
+                <ul className="mt-6 divide-y divide-warm-gray-200">
                   {content.eligibility.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <CheckCircle size={18} className="text-forest-green-500 mt-0.5 shrink-0" />
-                      <span className="text-warm-gray-700 text-sm leading-relaxed">{item}</span>
+                    <li key={item} className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
+                      <CheckCircle
+                        size={20}
+                        className="mt-1 shrink-0 text-forest-green-600"
+                        aria-hidden="true"
+                      />
+                      <span className="text-base leading-[1.7] text-warm-gray-700 sm:text-[1.0625rem]">
+                        {item}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -177,66 +208,75 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
       </section>
       )}
 
-      {/* How We Serve */}
+      {/* How We Serve — sticky heading beside a numbered list */}
       {!sectionHidden(content, 'process') && (
-      <section className="py-20 px-6 bg-forest-green-50">
-        <div className="container mx-auto max-w-4xl">
-          <FadeUp className="mb-12">
-            <div className="w-10 h-0.5 bg-amber-500 mb-4" />
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-warm-gray-900 mb-3">
-              {content.processEyebrow}
-            </h2>
-            <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-warm-gray-700">
-              {content.processTitle}
-            </p>
-          </FadeUp>
+      <section className="bg-warm-white py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-28">
+                <SectionHeading
+                  title={content.processEyebrow}
+                  lead={<SerifLead>{content.processTitle}</SerifLead>}
+                />
+              </div>
+            </div>
 
-          <div className="space-y-5">
-            {content.steps.map((step, i) => (
-              <FadeUp key={i} delay={i * 0.09}>
-                <div className="flex gap-6 items-start bg-white rounded-2xl p-7 shadow-soft ring-1 ring-warm-gray-200/70">
-                  <div className="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center shrink-0 text-forest-green-900 font-black text-lg font-serif">
-                    {i + 1}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-warm-gray-900 text-lg mb-1">
-                      {String(step.title ?? '')}
-                    </h3>
-                    <p className="text-warm-gray-600 leading-relaxed">
-                      {String(step.description ?? '')}
-                    </p>
-                  </div>
-                </div>
-              </FadeUp>
-            ))}
+            <ol className="divide-y divide-warm-gray-300 border-y border-warm-gray-300 lg:col-span-7">
+              {content.steps.map((step, i) => (
+                <li key={i}>
+                  <FadeUp delay={i * 0.06}>
+                    <div className="flex gap-6 py-8 sm:gap-10 sm:py-10">
+                      <span
+                        className="w-12 shrink-0 font-serif text-4xl leading-none font-black text-forest-green-600 tabular-nums sm:w-16 sm:text-5xl"
+                        aria-hidden="true"
+                      >
+                        {i + 1}
+                      </span>
+                      <div>
+                        <h3 className="font-serif text-xl font-bold text-warm-gray-900 sm:text-2xl">
+                          {String(step.title ?? '')}
+                        </h3>
+                        <p className={`mt-3 max-w-[60ch] ${BODY}`}>
+                          {String(step.description ?? '')}
+                        </p>
+                      </div>
+                    </div>
+                  </FadeUp>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
       )}
 
-      {/* Our Values */}
+      {/* Our Values — typographic list on dark */}
       {!sectionHidden(content, 'values') && (
-      <section className="py-20 px-6 bg-forest-green-900 text-white">
-        <div className="container mx-auto max-w-6xl">
-          <FadeUp className="mb-14">
-            <div className="w-10 h-0.5 bg-amber-400 mb-4" />
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif mb-3">
-              {content.valuesEyebrow}
-            </h2>
-            <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-white/90">
-              {content.valuesTitle}
-            </p>
-          </FadeUp>
+      <section className="bg-forest-green-900 py-24 text-white sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <SectionHeading
+            className="mb-14 sm:mb-20"
+            tone="dark"
+            title={content.valuesEyebrow}
+            lead={<SerifLead dark>{content.valuesTitle}</SerifLead>}
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
             {content.values.map((value, i) => (
-              <FadeUp key={i} delay={i * 0.08}>
-                <div className="bg-forest-green-800/60 rounded-2xl p-8 border border-forest-green-700/50 h-full">
-                  <div className="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center mb-5">
-                    <ContentIcon name={String(value.icon ?? '')} size={24} className="text-amber-400" />
+              <FadeUp key={i} delay={i * 0.06}>
+                <div className="h-full border-t border-white/15 pt-6">
+                  <div className="mb-3 flex items-center gap-3">
+                    <ContentIcon
+                      name={String(value.icon ?? '')}
+                      size={20}
+                      className="shrink-0 text-amber-400"
+                    />
+                    <h3 className="font-serif text-xl font-bold sm:text-2xl">
+                      {String(value.title ?? '')}
+                    </h3>
                   </div>
-                  <h3 className="text-lg font-bold mb-3">{String(value.title ?? '')}</h3>
-                  <p className="text-forest-green-200 text-sm leading-relaxed">
+                  <p className="text-[1.0625rem] leading-[1.7] text-forest-green-100/85">
                     {String(value.description ?? '')}
                   </p>
                 </div>

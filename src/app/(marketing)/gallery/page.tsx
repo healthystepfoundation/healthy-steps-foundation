@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import PageHero from '@/components/ui/PageHero';
 import { ArrowDown } from 'lucide-react';
 import EventChapter, { type EventChapterProps } from '@/components/gallery/EventChapter';
 import GalleryNav from '@/components/gallery/GalleryNav';
@@ -63,36 +64,18 @@ export default async function GalleryPage(): Promise<React.JSX.Element> {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative flex min-h-[70vh] items-center overflow-hidden">
-        <Image
-          src={content.heroImage.src}
-          alt={content.heroImage.alt}
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-green-900/95 via-forest-green-900/70 to-forest-green-900/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/55 via-transparent to-transparent" />
-
-        <div className="relative z-10 container mx-auto px-6 py-28">
-          <div className="mb-4 h-0.5 w-10 bg-amber-400" />
-          <h1 className="max-w-2xl font-serif text-4xl leading-tight font-black text-white sm:text-5xl lg:text-6xl">
-            {content.heroEyebrow}
-          </h1>
-          <p className="mt-3 max-w-2xl font-serif text-xl leading-snug font-normal text-white/90 sm:text-2xl">
-            {content.heroTitle}
-          </p>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-forest-green-100 sm:text-xl">
-            {content.heroLead}
-          </p>
-
+      {/* Hero — the shared inner-page hero, with jump links to each outreach */}
+      <PageHero
+        title={content.heroEyebrow}
+        subtitle={content.heroTitle}
+        lead={content.heroLead}
+        image={{ src: content.heroImage.src, alt: content.heroImage.alt }}
+      >
           {/* Jump straight to an outreach */}
           {visibleChapters.length > 1 && (
             <nav
               aria-label="Outreaches on this page"
-              className="mt-10 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+              className="grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
             >
               {visibleChapters.map((chapter) => {
                 const thumb = chapter.photos[0] ?? chapter.poster;
@@ -122,8 +105,7 @@ export default async function GalleryPage(): Promise<React.JSX.Element> {
               })}
             </nav>
           )}
-        </div>
-      </section>
+      </PageHero>
 
       {/* One chapter per outreach, newest first, alternating dark and light */}
       {visibleChapters.map((chapter, i) => (

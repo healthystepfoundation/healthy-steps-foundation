@@ -149,7 +149,7 @@ export const homeSchema: PageSchema<HomeContent> = {
           titleKey: 'label',
           min: 1,
           max: 4,
-          help: 'Four reads best. They sit in a 2×2 grid. Plain digits count up on scroll; anything else is shown as written.',
+          help: 'Up to four. They sit in one row under the photo (two per row on a phone). Plain digits count up on scroll; anything else is shown as written. Change a number here and save to update the homepage.',
           blank: { value: '', suffix: '', label: '' },
           fields: [
             text('value', 'Number', { placeholder: 'e.g. 1200' }),

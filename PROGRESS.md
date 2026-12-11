@@ -55,7 +55,33 @@ Everything else needed for launch is built.
 
 ## Timeline
 
-### 2026-12-11 — November outreaches in the Gallery + UI/UX upgrade (phases A–D), not yet committed
+### 2026-12-11 (later) — Visible redesign of every page + Stephen Ceaser testimonial
+
+The owner saw the first pass as "no change" outside the Gallery (it was mostly motion and polish).
+This round changes how every page looks, with the wording untouched:
+- **Shared pieces:** `ui/PageHero.tsx` (every inner page: full-bleed photo, words bottom-left, display
+  serif title), `ui/QuoteFeature.tsx` (one testimonial at display scale), `SectionHeading` one step
+  larger with a `size="md"` option for headings inside cards; light-ground text moved off
+  warm-gray-400/500 (failed contrast) to 600/700.
+- **Homepage:** bigger hero; Our Impact as heading + wide photo, then a full-width row of large
+  numbers (adapts to 1–4 numbers); video + photos as a bento with the video as the lead tile and rows
+  that always end flush.
+- **Inner pages** (About, Staff, Programs, program pages, Get Help, Stories, News, Contact, Donate):
+  `max-w-7xl` editorial splits instead of narrow centred columns, photo-led cards, icon-tile grids and
+  numbered step cards replaced by typographic lists with hairlines, larger body text.
+- **Stories:** new testimonial from **Stephen Ceaser and the family** (received 2026-12-11), placed
+  verbatim as the first item of `TESTIMONIALS` and featured large; no location (the letter names
+  none); program tag "Food Pantry" inferred from the letter — client to confirm.
+- **Impact numbers** were already editable: `/admin/content` → Homepage → Impact numbers (help text
+  updated for the new row layout).
+
+Verified: typecheck, lint (4 pre-existing only), `test:cms`, build; a wording diff of 12 pages against
+the previous commit built locally shows the only change is the new testimonial; 11 pages × 360/390/1440
+with no sideways scroll. ⚠️ Locally, hero photos with `WhatsApp%20Image…` names return 400 from the
+image optimiser (Programs, Contact, Staff heroes looked empty) — Vercel serves the same URLs with 200,
+so check those heroes on the live site after deploy.
+
+### 2026-12-11 — November outreaches in the Gallery + UI/UX upgrade (phases A–D), live as `085b5dd`
 
 **Gallery content.** The client shared a Drive folder with two new outreaches (no video in either):
 **21 Nov 2026, Makerere Kikoni** and **14 Nov 2026, Ujumbe Wa Upendo** (a second visit), both food

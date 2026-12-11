@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import StaffCard from '@/components/staff/StaffCard';
 import FadeUp from '@/components/ui/FadeUp';
+import PageHero from '@/components/ui/PageHero';
+import SectionHeading from '@/components/ui/SectionHeading';
 import { getPageContent } from '@/lib/cms/content';
 import { sectionHidden } from '@/lib/cms/merge';
 import { staffSchema } from '@/lib/cms/pages/staff';
@@ -35,48 +37,28 @@ export default async function StaffPage(): Promise<React.JSX.Element> {
 
   return (
     <>
-      {/* Hero — full-bleed overlay */}
-      <section className="relative min-h-[75vh] flex items-center overflow-hidden">
-        <Image
-          src={content.heroImage.src}
-          alt={content.heroImage.alt}
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-green-900/95 via-forest-green-900/70 to-forest-green-900/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/50 via-transparent to-transparent" />
-
-        <div className="relative z-10 container mx-auto px-6 py-28">
-          <div className="max-w-2xl">
-            <div className="w-10 h-0.5 bg-amber-400 mb-6" />
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-serif leading-[1.05] mb-3 text-white">
-              {content.heroEyebrow}
-            </h1>
-            <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-white/90 mb-6">
-              {content.heroTitle}
-            </p>
-            <p className="text-white/80 text-lg sm:text-xl leading-relaxed">{content.heroLead}</p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title={content.heroEyebrow}
+        subtitle={content.heroTitle}
+        lead={content.heroLead}
+        image={{ src: content.heroImage.src, alt: content.heroImage.alt }}
+      />
 
       {/* Staff Grid */}
-      <section className="py-20 px-6 bg-warm-white">
-        <div className="container mx-auto max-w-6xl">
-          <FadeUp className="mb-12">
-            <div className="w-10 h-0.5 bg-amber-500 mb-4" />
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-warm-gray-900 mb-3">
-              {content.gridEyebrow}
-            </h2>
-            <p className="font-serif text-xl sm:text-2xl leading-snug font-normal text-warm-gray-700">
-              {content.gridTitle}
-            </p>
-          </FadeUp>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <section className="bg-warm-white py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <SectionHeading
+            className="mb-14 sm:mb-20"
+            title={content.gridEyebrow}
+            lead={
+              <span className="block font-serif text-xl leading-snug font-normal text-warm-gray-700 sm:text-2xl">
+                {content.gridTitle}
+              </span>
+            }
+          />
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
             {members.map((member, i) => (
-              <FadeUp key={member.id} delay={i * 0.08}>
+              <FadeUp key={member.id} delay={i * 0.06} className="h-full">
                 <StaffCard member={member} />
               </FadeUp>
             ))}
@@ -86,17 +68,21 @@ export default async function StaffPage(): Promise<React.JSX.Element> {
 
       {/* Values strip */}
       {!sectionHidden(content, 'strip') && (
-      <section className="py-16 px-6 bg-forest-green-50">
-        <div className="container mx-auto max-w-5xl">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+      <section className="bg-forest-green-50 py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 gap-12 sm:grid-cols-3 sm:gap-10 lg:gap-16">
             {content.strip.map((entry, i) => (
-              <FadeUp key={i} delay={i * 0.1}>
-                <div className="p-6">
-                  <div className="text-5xl font-black text-forest-green-600 font-serif mb-1">
+              <FadeUp key={i} delay={i * 0.06}>
+                <div className="border-t border-warm-gray-300 pt-8">
+                  <div className="mb-4 font-serif text-6xl leading-none font-black tracking-tight text-forest-green-600 sm:text-7xl">
                     {str(entry.number)}
                   </div>
-                  <div className="font-semibold text-warm-gray-800 mb-1">{str(entry.label)}</div>
-                  <div className="text-sm text-warm-gray-500">{str(entry.sub)}</div>
+                  <div className="font-serif text-xl font-bold text-warm-gray-900 sm:text-2xl">
+                    {str(entry.label)}
+                  </div>
+                  <div className="mt-2 text-[1.0625rem] leading-[1.7] text-warm-gray-600">
+                    {str(entry.sub)}
+                  </div>
                 </div>
               </FadeUp>
             ))}
@@ -105,18 +91,18 @@ export default async function StaffPage(): Promise<React.JSX.Element> {
       </section>
       )}
 
-      {/* Team photo */}
+      {/* Team photo — full-width band */}
       {!sectionHidden(content, 'photo') && (
-      <section className="py-20 px-6 bg-warm-white">
-        <div className="container mx-auto max-w-5xl">
+      <section className="bg-white py-24 sm:py-32 lg:py-36">
+        <div className="container mx-auto max-w-7xl px-6">
           <FadeUp>
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-float">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-float sm:aspect-[16/9] lg:aspect-[21/9]">
               <Image
                 src={content.teamImage.src}
                 alt={content.teamImage.alt}
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1024px"
+                sizes="(max-width: 1280px) 100vw, 1232px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-green-900/30 to-transparent" />
             </div>

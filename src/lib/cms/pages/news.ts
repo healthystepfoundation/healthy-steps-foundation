@@ -43,7 +43,9 @@ const defaults: NewsContent = {
     signOffName: post.signOff.name,
     signOffTitle: post.signOff.title,
   })),
-  salutation: 'Dear Friends,',
+  // Empty by default since 2026-12-11: the December letter does not open with a
+  // greeting. Shown above the newest letter only when staff fill it in.
+  salutation: '',
   signOffPrefix: 'Gratefully,',
 
   earlierHeading: 'Earlier Updates',
@@ -122,7 +124,10 @@ export const newsSchema: PageSchema<NewsContent> = {
             }),
           ],
         }),
-        text('salutation', 'Opening greeting', { placeholder: 'Dear Friends,' }),
+        text('salutation', 'Opening greeting', {
+          placeholder: 'Dear Friends,',
+          help: 'Shown above the newest letter. Leave empty for no greeting.',
+        }),
         text('signOffPrefix', 'Closing word', { placeholder: 'Gratefully,' }),
         text('earlierHeading', 'Heading above the older updates'),
       ],

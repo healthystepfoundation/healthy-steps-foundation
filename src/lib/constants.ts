@@ -244,8 +244,11 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
 
 // ─── News & Fundraising Updates ────────────────────────────────────────────────
 export const NEWS_UPDATES: NewsUpdate[] = [
-  // December letter from the Director, received 2026-12-11. Placed verbatim,
-  // one entry per paragraph as sent; the title is the heading they gave it.
+  // December letter from the Director, received 2026-12-11, one entry per
+  // paragraph as sent; the title is the heading they gave it. Three light fixes
+  // approved by the owner the same day: "along side" → "alongside", the
+  // "Which means…" fragment joined to the sentence before it, and the closing
+  // sentence reordered ("…with sincere thanks and gratitude, I would like to wish…").
   {
     slug: 'december-2026',
     title: 'December 2026',
@@ -258,9 +261,9 @@ export const NEWS_UPDATES: NewsUpdate[] = [
     body: [
       'Since officially opening the Healthy Steps Foundation in May 2026, we have participated in several outreach events. Every event was well received by the villagers and motivated us to seek ways to do more. With your continued support, we will do more.',
       'Healthy Steps introduced its mission in June, to Makerere Kikoni by providing 100 food bags. In October, Ndejje and Bukasa-Wakiso received 100 backpacks with school supplies per community. The November event provided food bags for 300 families in Bukasa, Ndejje, and Makerere Kikoni.',
-      'Our planned December event is postponed until January. Which means our village family partners will experience an extended Christmas in January with a clothing market, toys, and sweets. This event is due in part to a generous toy donation from a US organization.',
-      'HSF saw first hand how little becomes much to those facing so many challenges daily. We are committed to being present and working along side villagers to make positive impacts for their families. With your continued support we believe HOPE becomes an achievable reality.',
-      'In closing, I would like to with sincere thanks and gratitude wish you and your families a Merry Christmas and Happy New Year.',
+      'Our planned December event is postponed until January, which means our village family partners will experience an extended Christmas in January with a clothing market, toys, and sweets. This event is due in part to a generous toy donation from a US organization.',
+      'HSF saw first hand how little becomes much to those facing so many challenges daily. We are committed to being present and working alongside villagers to make positive impacts for their families. With your continued support we believe HOPE becomes an achievable reality.',
+      'In closing, with sincere thanks and gratitude, I would like to wish you and your families a Merry Christmas and Happy New Year.',
     ],
     signOff: { name: 'Isaac Oyirwoth', title: 'Director' },
   },

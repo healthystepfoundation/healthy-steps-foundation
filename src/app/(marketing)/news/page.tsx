@@ -74,7 +74,9 @@ export default async function NewsPage(): Promise<React.JSX.Element> {
               {/* The newest post's photo is already the page hero; it is not repeated here */}
               <FadeUp delay={0.06}>
                 <div className="max-w-[68ch] text-[1.0625rem] leading-[1.8] text-warm-gray-800 sm:text-lg">
-                  <p className="mb-7 font-serif text-xl font-bold text-warm-gray-900">{content.salutation}</p>
+                  {content.salutation.trim() && (
+                    <p className="mb-7 font-serif text-xl font-bold text-warm-gray-900">{content.salutation}</p>
+                  )}
                   <div className="space-y-6">
                     {latest.body.map((paragraph, i) => (
                       <p key={i}>{paragraph}</p>

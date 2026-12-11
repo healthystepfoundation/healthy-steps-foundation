@@ -47,12 +47,15 @@ export default function EventsBanner({
             {label.trim() !== '' && <span className="font-semibold">{label}:</span>} {bannerText}
           </span>
         </div>
-        <div className="flex items-center gap-4">
-          <AddToCalendarButton
-            event={nextEvent}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-forest-green-200 hover:text-white transition-colors underline underline-offset-2"
-          />
-        </div>
+        {/* No calendar entry until the real day is known: it would save a wrong date */}
+        {nextEvent.dateConfirmed && (
+          <div className="flex items-center gap-4">
+            <AddToCalendarButton
+              event={nextEvent}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-forest-green-200 hover:text-white transition-colors underline underline-offset-2"
+            />
+          </div>
+        )}
       </div>
     </div>
   );

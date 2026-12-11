@@ -44,16 +44,21 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
 
   // Staff can remove either half of this section in the editor; the page
   // itself only skips the whole section when both are removed.
-  const showVideo = !sectionHidden(content, 'video');
+  // An outreach without a video leaves the field empty; the video tile then
+  // gives way and the first photo takes the large 2×2 slot with the caption.
+  const showVideo = !sectionHidden(content, 'video') && content.videoFile.src.trim() !== '';
   const showGallery = !sectionHidden(content, 'gallery');
 
-  const photos = content.galleryPhotos
-    .map((entry) => entry.photo as MediaValue | undefined)
-    .filter((photo): photo is MediaValue => Boolean(photo?.src));
-  // Cells used before the photos: the video takes a 2×2 block
-  const lead = showVideo ? 4 : 0;
-  const cellsLg = lead + photos.length;
-  const cellsSm = lead + photos.length;
+  const photos = showGallery
+    ? content.galleryPhotos
+        .map((entry) => entry.photo as MediaValue | undefined)
+        .filter((photo): photo is MediaValue => Boolean(photo?.src))
+    : [];
+  // Cells used by the large lead tile (the video, or else the first photo)
+  const leadIsPhoto = !showVideo && photos.length > 1;
+  const lead = showVideo || leadIsPhoto ? 4 : 0;
+  const cellsLg = lead + photos.length - (leadIsPhoto ? 1 : 0);
+  const cellsSm = cellsLg;
   // How many columns the last photo must span to finish its row (1 = none)
   const fillLg = cellsLg % 4 === 0 ? 1 : 4 - (cellsLg % 4) + 1;
   const fillSm = cellsSm % 2 === 0 ? 1 : 2;
@@ -71,7 +76,7 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
               <span className="block font-serif text-xl leading-snug font-normal text-white/90 sm:text-2xl">
                 {content.videoTitle}
               </span>
-              <span className="mt-3 block">{content.videoLead}</span>
+              <span className="mt-3 block">{content.eventLead}</span>
             </>
           }
           tone="dark"
@@ -134,10 +139,13 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
           )}
 
           {/* Photo tiles — all the same size; tap one to see it full size */}
-          {showGallery && photos.map((photo, i) => {
+          {photos.map((photo, i) => {
+            const isLead = leadIsPhoto && i === 0;
             // Rows always end flush: the last photo stretches over any empty cells
             const last = i === photos.length - 1;
-            const fill = cn(last && fillSm === 2 && 'col-span-2', last && lgSpan[fillLg]);
+            const fill = isLead
+              ? 'col-span-2 row-span-2 shadow-float'
+              : cn(last && fillSm === 2 && 'col-span-2', last && lgSpan[fillLg]);
 
             return (
               <motion.button
@@ -156,8 +164,20 @@ export default function VideoSection({ content }: { content: HomeContent }): Rea
                   alt={photo.alt}
                   fill
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
-                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  sizes={isLead ? '(max-width: 1024px) 100vw, 50vw' : '(max-width: 1024px) 50vw, 25vw'}
                 />
+                {/* The lead photo carries the outreach caption the video would have had */}
+                {isLead && (content.videoCaptionTitle || content.videoCaptionMeta) && (
+                  <>
+                    <span className="absolute inset-0 bg-gradient-to-t from-forest-green-900/75 via-forest-green-900/10 to-transparent" />
+                    <span className="absolute bottom-5 left-5 z-10 text-left sm:bottom-6 sm:left-6">
+                      <span className="block font-serif text-lg leading-snug font-bold text-white sm:text-2xl">
+                        {content.videoCaptionTitle}
+                      </span>
+                      <span className="mt-1 block text-sm text-white/75">{content.videoCaptionMeta}</span>
+                    </span>
+                  </>
+                )}
               </motion.button>
             );
           })}

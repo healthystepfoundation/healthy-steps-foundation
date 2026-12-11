@@ -120,6 +120,7 @@ export async function getUpcomingEvents(): Promise<UpcomingEvent[]> {
     endTime: str(row.endTime),
     location: str(row.location),
     description: str(row.description),
+    dateConfirmed: str(row.dateConfirmed) !== 'no',
   }));
 }
 

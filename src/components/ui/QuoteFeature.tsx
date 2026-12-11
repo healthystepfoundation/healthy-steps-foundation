@@ -13,9 +13,10 @@ interface QuoteFeatureProps {
 
 /**
  * One testimonial at display scale: the person's own words as the section
- * (design pattern "QuoteChapter"). Paragraph breaks in the quote are kept; the
- * opening paragraph is set larger so a long letter still reads as a pull-quote.
- * Words are placed exactly as given, never trimmed.
+ * (design pattern "QuoteChapter"). Paragraph breaks in the quote are kept, and
+ * every paragraph uses the same normal-weight text as the story cards (client
+ * asked for uniform testimonial text, 2026-12-11). Words are placed exactly as
+ * given, never trimmed.
  */
 export default function QuoteFeature({
   quote,
@@ -30,7 +31,6 @@ export default function QuoteFeature({
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
-  const [first, ...rest] = paragraphs;
 
   return (
     <section
@@ -55,31 +55,19 @@ export default function QuoteFeature({
 
         <blockquote className="mt-6">
           <FadeUp delay={0.06}>
-            <p
+            <div
               className={cn(
-                'font-serif text-2xl leading-[1.4] whitespace-pre-line sm:text-3xl lg:text-[2.25rem] lg:leading-[1.35]',
-                dark ? 'text-white' : 'text-warm-gray-900',
+                'max-w-[68ch] space-y-6 font-serif text-lg leading-[1.8] font-normal sm:text-xl',
+                dark ? 'text-white' : 'text-warm-gray-800',
               )}
             >
-              {first}
-            </p>
+              {paragraphs.map((p, i) => (
+                <p key={i} className="whitespace-pre-line">
+                  {p}
+                </p>
+              ))}
+            </div>
           </FadeUp>
-          {rest.length > 0 && (
-            <FadeUp delay={0.12}>
-              <div
-                className={cn(
-                  'mt-10 grid gap-6 text-[1.0625rem] leading-[1.8] sm:text-lg lg:grid-cols-2 lg:gap-x-14',
-                  dark ? 'text-forest-green-100' : 'text-warm-gray-700',
-                )}
-              >
-                {rest.map((p, i) => (
-                  <p key={i} className="whitespace-pre-line">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </FadeUp>
-          )}
         </blockquote>
 
         <FadeUp delay={0.18}>

@@ -210,6 +210,7 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
     location: 'Location announced the Sunday before',
     description:
       'School supplies and support to help children head back to class, first come, first served.',
+    dateConfirmed: true,
   },
   {
     slug: 'back-to-school-oct-10',
@@ -220,6 +221,7 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
     location: 'Location announced the Sunday before',
     description:
       'School supplies and support to help children head back to class, first come, first served.',
+    dateConfirmed: true,
   },
   {
     slug: 'back-to-school-oct-17',
@@ -230,6 +232,7 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
     location: 'Location announced the Sunday before',
     description:
       'School supplies and support to help children head back to class, first come, first served.',
+    dateConfirmed: true,
   },
   {
     slug: 'volunteer-gathering-oct-23',
@@ -239,6 +242,20 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
     endTime: '19:00',
     location: 'HSF office',
     description: 'Volunteers gather to plan and strategise for upcoming community needs.',
+    dateConfirmed: true,
+  },
+  // Announced 2026-12-11. Only the month is fixed so far, so the date is the
+  // last day of January (keeps the banner up all month) and dateConfirmed is
+  // false (hides "Add to calendar"). Staff set the real day in the editor.
+  {
+    slug: 'christmas-celebration-jan-2027',
+    title: 'Christmas Celebration',
+    date: '2027-01-31',
+    startTime: '10:00',
+    endTime: '13:00',
+    location: 'Location to be announced',
+    description: 'A Christmas celebration with the families we serve. Date and place to be announced.',
+    dateConfirmed: false,
   },
 ];
 

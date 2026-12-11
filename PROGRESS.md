@@ -4,9 +4,9 @@ Running log of what has shipped, what is blocked, and what is next.
 `CLAUDE.md` is the project brief (architecture, design rules, conventions); this file is the
 timeline. When they disagree, trust this file for *status* and `CLAUDE.md` for *how things work*.
 
-**Last updated**: 2026-12-11 (evening)
+**Last updated**: 2026-12-11 (late evening)
 **Phase**: 1 — feature complete, pre-launch
-**Latest deploy**: `12c71d6` (2026-12-11) — site-wide visual redesign, November Gallery outreaches, Stephen Ceaser testimonial
+**Latest deploy**: `74cd76b` (2026-12-11) — December letter wording fixes. Same day: `085b5dd` Gallery + UI pass, `12c71d6` site-wide redesign + Stephen Ceaser testimonial, `4b94913` admin redesign + December news
 **Deployed to**: Vercel, via the GitHub integration on `main` (moved off Netlify 2026-09-09)
 **Domain**: healthystepsfoundation.org — bought, pointed at Vercel, and verified in Resend
 
@@ -56,7 +56,53 @@ Everything else needed for launch is built.
 
 ## Timeline
 
-### 2026-12-11 (evening) — Admin panel redesign, December news letter (not yet committed)
+### 2026-12-11 (night) — Homepage shows the latest outreach, January event banner, one-outreach Gallery
+
+- **Homepage photos section** now features the 21 Nov 2026 Makerere Kikoni food distribution (9 photos,
+  group photo as the captioned lead tile, no video). The June video and wording are gone. The saved
+  June body text was a CMS override, so the field was renamed `videoLead` → `eventLead` on purpose to
+  drop it; the saved heading ("Videos And Photos") and subtitle still apply. A homepage video is now
+  optional: with none, the first photo takes the large tile.
+- **Events banner:** new event "Christmas Celebration" (January 2027, day not fixed), banner reads
+  "Upcoming Event: Christmas Celebration in January". New per-event editor field "Is the exact day
+  fixed?" (`dateConfirmed`); while "Not yet", the date is 2027-01-31 (keeps the banner up all month)
+  and "Add to calendar" is hidden. Staff set the real day in Upcoming Events.
+- **Gallery** shows one outreach at a time (`GalleryChapters.tsx`), chosen by the hero cards or the
+  floating switcher via `#outreach-N`; newest first by default; shared photo links still open.
+- **Testimonials:** the featured letter on Stories uses the same normal-weight text for every
+  paragraph (was a large first paragraph + two smaller columns).
+
+Verified locally (production build, headless Chromium at 1440 and 390): typecheck, lint, `test:cms`,
+build; banner text, no calendar link, no "June" on the homepage, Gallery switching, no sideways scroll.
+⚠️ If staff ever saved the Upcoming Events list or the homepage photo list in the editor, those saved
+copies shadow these defaults — check live after deploy.
+
+### 2026-12-11 (late evening) — December letter wording + no greeting (`74cd76b`, live)
+
+- Three light fixes to the December letter, approved by the owner: "along side" → "alongside";
+  "…postponed until January. Which means…" joined into one sentence; the closing reordered to
+  "In closing, with sincere thanks and gratitude, I would like to wish you and your families a Merry
+  Christmas and Happy New Year."
+- The News "Opening greeting" (`salutation` in `cms/pages/news.ts`) now defaults to empty, and the page
+  hides it when empty, so "Dear Friends," no longer shows above the December letter. Staff can type a
+  greeting into News → Opening greeting for a future letter.
+- **Deploy notes for the day:** all four pushes went to `main` and were live 40–55 s later. Verified
+  on the live site after `4b94913`: admin login page renders the new design and `/admin/content`
+  still redirects (307) to the login when signed out. One fetch right after `74cd76b` returned the
+  previous build from Vercel's cache; every later fetch, including plain `/news`, served the new one.
+
+**Still open from today**
+1. A staff member should make one real save in the redesigned admin (e.g. an Impact number) and
+   check it appears on the site — saving was only tested against an unreachable test database.
+2. Client to confirm: the two November outreach summaries/captions (Gallery), Stephen Ceaser's
+   "Food Pantry" tag and whether a location should show, and that 100 / 6 / 100 are the real impact
+   figures.
+3. Real-phone check of the redesign (drawer swipe, Gallery viewer, share sheet, safe areas).
+4. `CLAUDE.md` is now well behind the site (blocker 7): it predates the Gallery, the 2026-12 redesign
+   (`PageHero`, `QuoteFeature`, `MotionProvider`, `GalleryNav`, admin `ui.ts`), and the new error token.
+5. `Dear Friends.docx` (the October letter source) is still untracked in the project root.
+
+### 2026-12-11 (evening) — Admin panel redesign, December news letter (`4b94913`, live)
 
 - **Admin redesign** (`src/app/admin/**`, styling and layout only): forest-green app bar with the
   logo and an amber current-item rule; branded split-screen login with a field photo; the page list

@@ -16,7 +16,8 @@ export type HomeContent = {
 
   videoEyebrow: string;
   videoTitle: string;
-  videoLead: string;
+  /** Renamed from `videoLead` (2026-12-11) so the saved June wording stops shadowing the latest outreach. */
+  eventLead: string;
   videoFile: MediaValue;
   videoPoster: MediaValue;
   videoCaptionTitle: string;
@@ -24,6 +25,8 @@ export type HomeContent = {
 
   galleryPhotos: ContentItem[];
 };
+
+const LATEST = '/images/events/2026-11-21-makerere-kikoni';
 
 const defaults: HomeContent = {
   heroHeadline: 'Every Family Deserves to Be Whole',
@@ -56,60 +59,30 @@ const defaults: HomeContent = {
   ),
 
   videoEyebrow: 'Healthy Steps In Action',
-  videoTitle: 'June outreach in Makerere Kikoni',
-  videoLead:
-    'Healthy Steps provided food packages and medical care to the community.',
-  videoFile: media('/outreach-june.mp4', ''),
+  videoTitle: 'Food distribution in Makerere Kikoni',
+  // The latest outreach (21 Nov 2026). It came with no video, so the video is
+  // empty and the first photo becomes the large lead tile with the caption.
+  // The June outreach video stays in /public and can be picked again.
+  eventLead:
+    'On 21 November, families in Makerere Kikoni came together to receive food bags packed with maize flour, cooking oil and other staples. Our team registered each family by name and spent time with mothers and their children.',
+  videoFile: media('', ''),
   videoPoster: media(
-    '/images/field/video-poster.jpg',
-    'A young woman smiling as she carries a Healthy Steps Foundation food package during the June outreach in Wakiso, Uganda',
+    `${LATEST}/families-with-food-bags.jpg`,
+    'Women and mothers standing in a line with their green Healthy Steps food bags in front of the Healthy Steps banner',
   ),
-  videoCaptionTitle: 'June Community Outreach',
-  videoCaptionMeta: 'Makerere Kikoni, Uganda · 1:44',
+  videoCaptionTitle: 'Food Distribution',
+  videoCaptionMeta: 'Makerere Kikoni, Uganda · 21 November 2026',
 
   galleryPhotos: [
-    {
-      photo: media(
-        '/images/field/connection.jpg',
-        'A Healthy Steps volunteer speaking warmly with a woman receiving a food package',
-      ),
-    },
-    {
-      photo: media(
-        '/images/field/beneficiaries-women.jpg',
-        'Three women smiling with their Healthy Steps food packages in Wakiso',
-      ),
-    },
-    {
-      photo: media(
-        '/images/field/team-joy.jpg',
-        'Two Healthy Steps Foundation team members laughing in branded shirts',
-      ),
-    },
-    {
-      photo: media(
-        '/images/field/food-packages.jpg',
-        'Food packages branded with the Healthy Steps Foundation logo',
-      ),
-    },
-    {
-      photo: media(
-        '/images/field/counseling-circle.jpg',
-        'A mental wellness counselling circle during a Healthy Steps outreach',
-      ),
-    },
-    {
-      photo: media(
-        '/images/field/distribution-handover.jpg',
-        'A Healthy Steps team member handing a food package to a community member',
-      ),
-    },
-    {
-      photo: media(
-        '/images/field/medical-intake.jpg',
-        'Healthy Steps staff running a medical intake table with hand sanitiser and gloves',
-      ),
-    },
+    { photo: media(`${LATEST}/families-with-food-bags.jpg`, 'Women and mothers standing in a line with their green Healthy Steps food bags in front of the Healthy Steps banner') },
+    { photo: media(`${LATEST}/volunteer-hugs-mother.jpg`, 'A Healthy Steps volunteer in a yellow T-shirt hugging a mother who carries her baby on her back and a food bag in her hand') },
+    { photo: media(`${LATEST}/mother-baby-food-bag.jpg`, 'A smiling mother carrying her baby on her back and a green food bag beside the Healthy Steps banner') },
+    { photo: media(`${LATEST}/group-by-banner.jpg`, 'Families gathered by the Healthy Steps banner, each holding a food bag') },
+    { photo: media(`${LATEST}/team-speaking-with-mothers.jpg`, 'A Healthy Steps team member talking with three women in the courtyard') },
+    { photo: media(`${LATEST}/registration-line.jpg`, 'Families queueing across the courtyard while team members check names on the list') },
+    { photo: media(`${LATEST}/walking-home.jpg`, 'Women walking home up a dirt road carrying their green food bags') },
+    { photo: media(`${LATEST}/food-bag-contents.jpg`, 'The contents of a food bag laid out: maize flour, cooking oil and other staples') },
+    { photo: media(`${LATEST}/handing-bag-to-child.jpg`, 'A volunteer handing a food bag down the steps to a small boy and his mother') },
   ],
 };
 
@@ -169,10 +142,15 @@ export const homeSchema: PageSchema<HomeContent> = {
         text('videoTitle', 'Text under the heading', {
           help: 'Shown below the heading, smaller and not bold.',
         }),
-        textarea('videoLead', 'Body text', { rows: 4 }),
-        video('videoFile', 'Video file'),
+        textarea('eventLead', 'Body text', {
+          rows: 4,
+          help: 'A sentence or two about the latest outreach shown in the photos below.',
+        }),
+        video('videoFile', 'Video file', {
+          help: 'Optional. With no video, the first photo in the gallery becomes the large tile and carries the caption.',
+        }),
         image('videoPoster', 'Still image shown before play'),
-        text('videoCaptionTitle', 'Caption on the video'),
+        text('videoCaptionTitle', 'Caption on the large tile'),
         text('videoCaptionMeta', 'Caption small print', { placeholder: 'e.g. Wakiso, Uganda · 1:44' }),
       ],
     },

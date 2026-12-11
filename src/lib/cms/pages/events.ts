@@ -1,4 +1,4 @@
-import { list, text, textarea } from '../fields';
+import { list, select, text, textarea } from '../fields';
 import type { ContentItem, PageSchema } from '../types';
 import { UPCOMING_EVENTS } from '@/lib/constants';
 
@@ -9,8 +9,8 @@ export type EventsContent = {
 };
 
 const defaults: EventsContent = {
-  bannerLabel: 'Upcoming Outreach',
-  bannerHeadline: 'Back to School Events, October 3, 10, and 17',
+  bannerLabel: 'Upcoming Event',
+  bannerHeadline: 'Christmas Celebration in January',
   items: UPCOMING_EVENTS.map((event) => ({
     slug: event.slug,
     title: event.title,
@@ -19,6 +19,7 @@ const defaults: EventsContent = {
     endTime: event.endTime,
     location: event.location,
     description: event.description,
+    dateConfirmed: event.dateConfirmed ? 'yes' : 'no',
   })),
 };
 
@@ -40,7 +41,7 @@ export const eventsSchema: PageSchema<EventsContent> = {
           help: 'The bold words before the colon.',
         }),
         text('bannerHeadline', 'Banner text', {
-          placeholder: 'Back to School Events, October 3, 10, and 17',
+          placeholder: 'Christmas Celebration in January',
           help: 'Shown after the label. Leave empty to show the next event and its date automatically.',
         }),
       ],
@@ -62,6 +63,7 @@ export const eventsSchema: PageSchema<EventsContent> = {
             endTime: '12:00',
             location: '',
             description: '',
+            dateConfirmed: 'yes',
           },
           fields: [
             text('title', 'Event name'),
@@ -71,6 +73,17 @@ export const eventsSchema: PageSchema<EventsContent> = {
             }),
             text('startTime', 'Start time', { placeholder: '10:00', help: '24-hour clock.' }),
             text('endTime', 'End time', { placeholder: '12:00' }),
+            select(
+              'dateConfirmed',
+              'Is the exact day fixed?',
+              [
+                { value: 'yes', label: 'Yes, the date above is the real day' },
+                { value: 'no', label: 'Not yet, only the month is known' },
+              ],
+              {
+                help: 'While the day is not fixed, put the last day of the month as the date (keeps the banner up all month) and choose "Not yet": the "Add to calendar" link is then hidden.',
+              },
+            ),
             text('location', 'Location'),
             textarea('description', 'Description', {
               rows: 3,

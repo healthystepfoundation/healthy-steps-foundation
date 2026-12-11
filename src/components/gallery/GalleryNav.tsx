@@ -14,42 +14,37 @@ export interface GalleryNavItem {
 
 interface GalleryNavProps {
   items: GalleryNavItem[];
+  /** The outreach currently shown; the page shows one at a time. */
+  activeId: string;
 }
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 /**
- * A small floating switcher that appears while the visitor is among the
- * outreach chapters, shows which one they are in, and jumps between them.
+ * A small floating switcher, shown while the visitor is in the outreach, that
+ * names the one on screen and switches to another (its links set the
+ * `#outreach-N` hash, which `GalleryChapters` listens to).
  *
  * Laptops see every outreach in one row. Phones see one at a time with ‹ ›
  * (nothing on the page may scroll sideways), sized to leave room for the
  * back-to-top button in the bottom-right corner.
  */
-export default function GalleryNav({ items }: GalleryNavProps): React.JSX.Element | null {
-  const [active, setActive] = useState(0);
+export default function GalleryNav({ items, activeId }: GalleryNavProps): React.JSX.Element | null {
   const [shown, setShown] = useState(false);
+  const active = Math.max(
+    0,
+    items.findIndex((item) => item.id === activeId),
+  );
 
   useEffect(() => {
     let frame = 0;
 
     function measure(): void {
       frame = 0;
-      const sections = items
-        .map((item) => document.getElementById(item.id))
-        .filter((el): el is HTMLElement => el !== null);
-      if (sections.length === 0) return;
-
-      const line = window.innerHeight * 0.4;
-      let current = 0;
-      sections.forEach((section, i) => {
-        if (section.getBoundingClientRect().top <= line) current = i;
-      });
-      setActive(current);
-
-      const first = sections[0].getBoundingClientRect();
-      const last = sections[sections.length - 1].getBoundingClientRect();
-      setShown(first.top < window.innerHeight * 0.5 && last.bottom > window.innerHeight * 0.65);
+      const section = document.getElementById(activeId);
+      if (!section) return;
+      const box = section.getBoundingClientRect();
+      setShown(box.top < window.innerHeight * 0.5 && box.bottom > window.innerHeight * 0.65);
     }
 
     function onScroll(): void {
@@ -64,7 +59,7 @@ export default function GalleryNav({ items }: GalleryNavProps): React.JSX.Elemen
       window.removeEventListener('resize', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [items]);
+  }, [activeId]);
 
   if (items.length < 2) return null;
 
@@ -126,7 +121,7 @@ export default function GalleryNav({ items }: GalleryNavProps): React.JSX.Elemen
                 )}
                 <a
                   href={`#${item.id}`}
-                  aria-current={i === active ? 'location' : undefined}
+                  aria-current={i === active ? 'page' : undefined}
                   className={cn(
                     'relative flex items-center gap-2 rounded-full px-4 py-2.5 text-sm whitespace-nowrap transition-colors duration-200',
                     i === active ? 'text-white' : 'text-white/60 hover:text-white',

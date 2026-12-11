@@ -132,4 +132,6 @@ export interface UpcomingEvent {
   endTime: string; // 24h, e.g. '12:00'
   location: string;
   description: string;
+  /** False while only the month is known: the banner hides "Add to calendar". */
+  dateConfirmed: boolean;
 }

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import PageHero from '@/components/ui/PageHero';
 import { ArrowDown } from 'lucide-react';
-import EventChapter, { type EventChapterProps } from '@/components/gallery/EventChapter';
-import GalleryNav from '@/components/gallery/GalleryNav';
+import type { EventChapterProps } from '@/components/gallery/EventChapter';
+import GalleryChapters from '@/components/gallery/GalleryChapters';
 import { getPageContent } from '@/lib/cms/content';
 import { sectionHidden } from '@/lib/cms/merge';
 import { EVENT_SLOTS, gallerySchema, type GalleryContent } from '@/lib/cms/pages/gallery';
@@ -71,10 +71,10 @@ export default async function GalleryPage(): Promise<React.JSX.Element> {
         lead={content.heroLead}
         image={{ src: content.heroImage.src, alt: content.heroImage.alt }}
       >
-          {/* Jump straight to an outreach */}
+          {/* Choose an outreach: shows only that one's photos */}
           {visibleChapters.length > 1 && (
             <nav
-              aria-label="Outreaches on this page"
+              aria-label="Choose an outreach"
               className="grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
             >
               {visibleChapters.map((chapter) => {
@@ -107,13 +107,11 @@ export default async function GalleryPage(): Promise<React.JSX.Element> {
           )}
       </PageHero>
 
-      {/* One chapter per outreach, newest first, alternating dark and light */}
-      {visibleChapters.map((chapter, i) => (
-        <EventChapter key={chapter.id} {...chapter} tone={i % 2 === 0 ? 'dark' : 'light'} />
-      ))}
-
-      <GalleryNav
-        items={visibleChapters.map((chapter) => ({
+      {/* One outreach at a time, newest first; the hero cards and the floating
+          switcher choose which (see GalleryChapters) */}
+      <GalleryChapters
+        chapters={visibleChapters}
+        navItems={visibleChapters.map((chapter) => ({
           id: chapter.id,
           date: shortDate(chapter.date),
           place: chapter.place || chapter.title,

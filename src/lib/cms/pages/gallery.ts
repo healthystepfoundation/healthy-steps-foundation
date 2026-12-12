@@ -140,19 +140,20 @@ const defaults: GalleryContent = {
     [`${UW}/team.jpg`, 'The Healthy Steps team together under the outreach tent'],
   ]),
 
-  // Slots 3 and 4 hold the November food distributions. Neither came with a
-  // video, so the chapter shows the story and photos only.
+  // Slots 3 and 4 hold the November food distributions. The Makerere Kikoni
+  // video arrived 2026-12-12 (Drive, compressed to 720p); slot 4 has no video,
+  // so that chapter shows the story and photos only.
   event3Title: 'Food Distribution at Makerere Kikoni',
   event3Date: '2026-11-21',
   event3Place: 'Makerere Kikoni',
   event3Text:
     'Families in Makerere Kikoni came together to receive food bags packed with maize flour, cooking oil and other staples. Our team registered each family by name and spent time with mothers and their children as the bags were handed out.',
-  event3Video: media('', ''),
+  event3Video: media('/videos/outreach-2026-11-21-makerere-kikoni.mp4', ''),
   event3Poster: media(
     `${MK}/families-with-food-bags.jpg`,
     'Women and mothers standing in a line with their green Healthy Steps food bags in front of the Healthy Steps banner',
   ),
-  event3VideoCaption: '',
+  event3VideoCaption: 'Makerere Kikoni outreach · 1:26',
   event3Photos: photos([
     [`${MK}/families-with-food-bags.jpg`, 'Women and mothers standing in a line with their green Healthy Steps food bags in front of the Healthy Steps banner'],
     [`${MK}/volunteer-hugs-mother.jpg`, 'A Healthy Steps volunteer in a yellow T-shirt hugging a mother who carries her baby on her back and a food bag in her hand'],

@@ -110,6 +110,8 @@ export interface Testimonial {
   location: string;
   quote: string;
   photo?: string;
+  /** Describes the photo for screen readers. Required whenever `photo` is set. */
+  photoAlt?: string;
   program?: string;
 }
 

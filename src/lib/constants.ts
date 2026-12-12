@@ -163,9 +163,20 @@ export const FUND_LABELS: Record<string, string> = {
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────
 export const TESTIMONIALS: Testimonial[] = [
+  // Received 2026-12-12 from Isaac (Co-Director), placed verbatim with his
+  // graduation photo. Newest, so featured large on the Stories page.
+  {
+    id: 't4',
+    name: 'Isaac Oyirwoth',
+    location: 'Co-Director, Healthy Steps Foundation',
+    quote:
+      "I am not only a Co-Director of Healthy Steps Foundation, but also a recipient of the same unwavering prayers, support and encouragement many Villagers receive through our organization.\n\nOn 12 November 2026, I graduated from ISBAT University with a Bachelor's degree in Computer Networking and Cybersecurity. Because someone saw me, heard me, and chose to invest in my dreams. As a result, I was able to overcome many challenges and reach this important milestone.\n\nAs I step into the next chapter of my life, there may still be uncertainties ahead. But what is crystal clear in my heart and mind, is a desire and willingness to give back. I thank God for my many blessings and the generous hearts he put in my life to make graduating possible.",
+    photo: '/images/stories/isaac-oyirwoth-graduation.jpg',
+    photoAlt: 'Isaac Oyirwoth smiling in his graduation gown and cap outside ISBAT University',
+    program: '',
+  },
   // Received 2026-12-11, placed verbatim (paragraph breaks kept as sent). The
-  // letter names no place, so location is left empty rather than guessed. Shown
-  // first as the newest, and featured large on the Stories page.
+  // letter names no place, so location is left empty rather than guessed.
   {
     id: 't3',
     name: 'Stephen Ceaser and the family',

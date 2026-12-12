@@ -37,6 +37,7 @@ export default async function StoriesPage(): Promise<React.JSX.Element> {
           name={featured.name}
           location={featured.location}
           tag={featured.program}
+          photo={featured.photo ? { src: featured.photo, alt: featured.photoAlt ?? '' } : undefined}
           tone="light"
         />
       )}

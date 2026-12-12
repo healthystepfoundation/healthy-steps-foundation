@@ -56,6 +56,19 @@ Everything else needed for launch is built.
 
 ## Timeline
 
+### 2026-12-12 — Isaac's graduation story on Stories, Makerere Kikoni video
+
+- **Stories:** Isaac Oyirwoth's (Co-Director) graduation testimonial is first in `TESTIMONIALS`, so
+  it is the featured story, shown verbatim beside his graduation photo
+  (`/images/stories/isaac-oyirwoth-graduation.jpg`). Stephen Ceaser's letter moves into the grid.
+- **Testimonials gained an optional photo** (CMS field "Photo (optional)"). `QuoteFeature` puts it
+  beside the words on a laptop and above them on a phone; only the featured (first) one uses it.
+- **Makerere Kikoni video** (client's Drive, `video` folder added 2026-12-12) was compressed from
+  1080p/89 MB to 720p/21 MB at `/videos/outreach-2026-11-21-makerere-kikoni.mp4`. It is now the
+  homepage lead tile and the 21 Nov Gallery chapter's video. The homepage photo list dropped
+  `families-with-food-bags` because it is the video's still image (8 photos + video = 3 even rows).
+- The raw `isaac grad image.jpg` in the project root was copied, not committed.
+
 ### 2026-12-11 (night) — Homepage shows the latest outreach, January event banner, one-outreach Gallery
 
 - **Homepage photos section** now features the 21 Nov 2026 Makerere Kikoni food distribution (9 photos,

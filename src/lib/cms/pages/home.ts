@@ -60,21 +60,22 @@ const defaults: HomeContent = {
 
   videoEyebrow: 'Healthy Steps In Action',
   videoTitle: 'Food distribution in Makerere Kikoni',
-  // The latest outreach (21 Nov 2026). It came with no video, so the video is
-  // empty and the first photo becomes the large lead tile with the caption.
-  // The June outreach video stays in /public and can be picked again.
+  // The latest outreach (21 Nov 2026). Its video arrived 2026-12-12 from the
+  // client's Drive. Without a video, the first photo becomes the large lead
+  // tile with the caption. The June outreach video stays in /public.
   eventLead:
     'On 21 November, families in Makerere Kikoni came together to receive food bags packed with maize flour, cooking oil and other staples. Our team registered each family by name and spent time with mothers and their children.',
-  videoFile: media('', ''),
+  videoFile: media(`/videos/outreach-2026-11-21-makerere-kikoni.mp4`, ''),
   videoPoster: media(
     `${LATEST}/families-with-food-bags.jpg`,
     'Women and mothers standing in a line with their green Healthy Steps food bags in front of the Healthy Steps banner',
   ),
   videoCaptionTitle: 'Food Distribution',
-  videoCaptionMeta: 'Makerere Kikoni, Uganda · 21 November 2026',
+  videoCaptionMeta: 'Makerere Kikoni, Uganda · 21 November 2026 · 1:26',
 
+  // The video's still image (families-with-food-bags) is left out here so it is
+  // not shown twice; eight photos beside the video fill three rows of four.
   galleryPhotos: [
-    { photo: media(`${LATEST}/families-with-food-bags.jpg`, 'Women and mothers standing in a line with their green Healthy Steps food bags in front of the Healthy Steps banner') },
     { photo: media(`${LATEST}/volunteer-hugs-mother.jpg`, 'A Healthy Steps volunteer in a yellow T-shirt hugging a mother who carries her baby on her back and a food bag in her hand') },
     { photo: media(`${LATEST}/mother-baby-food-bag.jpg`, 'A smiling mother carrying her baby on her back and a green food bag beside the Healthy Steps banner') },
     { photo: media(`${LATEST}/group-by-banner.jpg`, 'Families gathered by the Healthy Steps banner, each holding a food bag') },
@@ -147,7 +148,7 @@ export const homeSchema: PageSchema<HomeContent> = {
           help: 'A sentence or two about the latest outreach shown in the photos below.',
         }),
         video('videoFile', 'Video file', {
-          help: 'Optional. With no video, the first photo in the gallery becomes the large tile and carries the caption.',
+          help: 'To show photos only, remove this Video part of the section: the first photo in the gallery then becomes the large tile and carries the caption.',
         }),
         image('videoPoster', 'Still image shown before play'),
         text('videoCaptionTitle', 'Caption on the large tile'),

@@ -94,13 +94,18 @@ export async function getCheckDetails(): Promise<CheckDetails> {
 export async function getTestimonials(): Promise<Testimonial[]> {
   const content = await getPageContent(testimonialsSchema);
 
-  return content.items.map((row, i) => ({
-    id: `t${i + 1}`,
-    name: str(row.name),
-    location: str(row.location),
-    quote: str(row.quote),
-    program: str(row.program) || undefined,
-  }));
+  return content.items.map((row, i) => {
+    const photo = mediaOf(row.photo);
+    return {
+      id: `t${i + 1}`,
+      name: str(row.name),
+      location: str(row.location),
+      quote: str(row.quote),
+      photo: photo.src.trim() || undefined,
+      photoAlt: photo.alt,
+      program: str(row.program) || undefined,
+    };
+  });
 }
 
 /** The wording of the homepage events banner, with editor changes applied. */
